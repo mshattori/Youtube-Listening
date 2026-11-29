@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Best Defense Against This Wave of AI Attacks： Hack Yourself First (Try This Now)</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>The Best Defense Against This Wave of AI Attacks: Hack Yourself First (Try This Now)</h1>
+<h2>Part-01</h2>
+<p id="p-1">AI is making it easier than ever for attackers to go after everything.</p>
+<p id="p-2">It's just nuts how many attacks and vulnerabilities we've been hearing about recently.</p>
+<p id="p-3">Now, it's not necessarily the case that AI is enabling and driving all of these attacks, but it definitely plays a big part.</p>
+<p id="p-4">There are a lot of anecdotes that I've heard about recently that just show how bad this can be.</p>
+<p id="p-5">For example, the FBI recently warned of a hacking agent they found that allows attackers to go from choosing a target to full privilege access of the machine in less than three hours.</p>
+<p id="p-6">And a researcher recently used a coding agent to find a critical vulnerability in the Java programming language in about an hour.</p>
+<p id="p-7">These are just a couple of examples that we've seen recently that show how fast we can move with AI to do some pretty bad things.</p>
+<p id="p-8">And so a lot of these anecdotes are coming from actual attacks, and then also ethical hacking groups, security teams, and researchers that are just proving how bad this can really be.</p>
+<p id="p-9">All this to say, security should be top of mind for you, no matter what you're building, how you're using AI coding assistants, it doesn't matter.</p>
+<p id="p-10">We even have that scary...</p>
+<h2>Part-02</h2>
+<p id="p-11">It doesn't matter.</p>
+<p id="p-12">We even have that scary example from a couple of months ago where there was a vulnerability found in PHP that's actually been around for years, because AI just allows us to go so wide and so deep now.</p>
+<p id="p-13">There's this new level of threats in the world because of how fast we can go with AI.</p>
+<p id="p-14">So that's why on my channel right now I want to focus more on security for you, and already in the last video I covered how attackers can go after your coding agents and defenses for that.</p>
+<p id="p-15">Now I want to get into the actual applications we build, how we can defend against attacks there.</p>
+<p id="p-16">Now, obviously, security for our applications is a massive topic.</p>
+<p id="p-17">There's so many different things I could get into with how we design our architecture, how we audit our applications, security around deployments.</p>
+<p id="p-18">But what I want to focus on for this video is a single, universal idea that will help you identify and fix vulnerabilities in your app no matter what you're building.</p>
+<p id="p-19">The idea here is simple.</p>
+<p id="p-20">If attackers use AI to move quickly, we also need to use AI to move fast on the defense front.</p>
+<p id="p-21">And the idea here is to hack your own application first.</p>
+<p id="p-22">Seriously, I know it sounds...</p>
+<h2>Part-03</h2>
+<p id="p-23">First, seriously, I know it sounds silly, but if we can go through the same process attackers would go through on our application, but we do it first, then we can identify and patch any sorts of security issues or vulnerabilities before our app goes to production.</p>
+<p id="p-24">Now, I know that might sound a bit idealistic.</p>
+<p id="p-25">Of course, there should be other security measures that you have in place, but this is the main idea that I want to cover right now.</p>
+<p id="p-26">And so we have to start by understanding how do attackers usually look for vulnerabilities in an application?</p>
+<p id="p-27">That way we can mimic that when we hack our own app.</p>
+<p id="p-28">So we'll cover what that looks like, and then I'll show you a skill from Cloudflare that lets our coding agent walk us through this process on any app.</p>
+<p id="p-29">All right, so let's start with how attackers usually work.</p>
+<p id="p-30">Generally, they start with a single hunter agent that's going to look super deep through an application and the source code if available to try to find anything that even closely resembles what could be an exploit.</p>
+<p id="p-31">And it's going to pull that out, even if it's not confident, because we want a very wide breadth of looking through any potential vulnerabilities.</p>
+<p id="p-32">And then for each one of those potential vulnerabilities found, the attacker runs a separate...</p>
+<h2>Part-04</h2>
+<p id="p-33">The attacker runs a separate agent that's basically going to play devil's advocate and try to prove that this exploit isn't actually an exploit.</p>
+<p id="p-34">And so if it can't prove that it's not a problem, then it's going to pull it out, and that's going to be something we're going to try to execute on.</p>
+<p id="p-35">And so there's a lot of junk that we find with the hunter agent that's going to be disproven, but we want that wide breadth first because any kinds of exploits in the real world are generally going to be pretty subtle things.</p>
+<p id="p-36">Now, remember that researcher I mentioned earlier, the one that found the critical vulnerability in Java?</p>
+<p id="p-37">This is exactly the process that he went through and documented.</p>
+<p id="p-38">And his hunter agent, it found a ton of junk.</p>
+<p id="p-39">A vast majority of what it found was just disqualified by that second agent that disproved it.</p>
+<p id="p-40">But there was that one golden nugget that it confirmed, and then he proved the real execution, and all of that happened in about an hour.</p>
+<p id="p-41">And I go through this full workflow because this is exactly what we should be doing when we try to hack our own application.</p>
+<p id="p-42">So we use our coding agent as that hunter agent initially.</p>
+<p id="p-43">With a very wide breadth, we try to find</p>
+<h2>Part-05</h2>
+<p id="p-44">Initially, with a very wide breadth, we try to find any exploits, and then through separate agent sessions, sub-agents, background agents, whatever, we're going to have a separate agent per exploit, basically trying to disprove that it's even a thing.</p>
+<p id="p-45">And then for anything we can't fully disprove, then we try to execute on it to prove this is really a vulnerability that we need to then patch.</p>
+<p id="p-46">And of course, this whole process is what's wrapped up in the Cloudflare skill that I'll show you in a little bit.</p>
+<p id="p-47">Cool, so the last thing I want to cover here before I get into the skill itself is the questions we need the hunter agent to ask itself as it's looking for vulnerabilities.</p>
+<p id="p-48">There's five core questions, and these are what attackers are asking all the time as well.</p>
+<p id="p-49">Now, this list isn't exhaustive, but it's very comprehensive.</p>
+<p id="p-50">So, question number one, can someone get in who shouldn't? Logging in or logging out.</p>
+<p id="p-51">Question number two, can one user see another user's stuff in any way?</p>
+<p id="p-52">Question number three, are any passwords or API keys exposed in the app, the source code, the database, anything?</p>
+<p id="p-53">And then question number four, can a stranger trick the AI in your app?</p>
+<p id="p-54">So, a message or a GitHub issue, whatever.</p>
+<h2>Part-06</h2>
+<p id="p-55">So a message or a GitHub issue, whatever it might be as input, that could be a prompt injection attack.</p>
+<p id="p-56">And then finally, question number 5, can someone run up your bill or crash your application?</p>
+<p id="p-57">These are the 5 things the hunter needs to look for.</p>
+<p id="p-58">We don't have to have the answers ourself, this is just the frame of what it's looking for when it's finding exploits.</p>
+<p id="p-59">The sponsor of today's video is Macpaw and their new AI assistant for your Mac, Ente.</p>
+<p id="p-60">Between videos, I have dozens of things on my desktop.</p>
+<p id="p-61">raw takes, thumbnails, script drafts, installers.</p>
+<p id="p-62">My desktop always becomes a mess and usually I clean it up by hand.</p>
+<p id="p-63">Now you might not be recording videos like me, but you probably have a bunch of stuff also making your desktop a mess.</p>
+<p id="p-64">So now I double tap option right on the desktop and ask Ente to organize everything.</p>
+<p id="p-65">It shows me the plan first.</p>
+<p id="p-66">Installers and duplicate takes go to the trash, papers go into a research folder, and my scripts, thumbnails, and footage go into a video project folder in my second brain's knowledge base.</p>
+<p id="p-67">I really like that it shows me the plan before it touches a single file.</p>
+<p id="p-68">I tell it to run, it asks for permissions.</p>
+<h2>Part-07</h2>
+<p id="p-69">Tell it to run, it asks for permissions for commands.</p>
+<p id="p-70">I click allow, and in this example, after it goes through everything, I'm down to nine loose files.</p>
+<p id="p-71">I then start prepping my next video.</p>
+<p id="p-72">I use an A1 on a section of Anthropic's article on building effective agents.</p>
+<p id="p-73">I ask for a brief, saved in that video project folder.</p>
+<p id="p-74">It asks before writing the file, I approve it, and then it builds the brief on top of the outline that I already had in there.</p>
+<p id="p-75">Any is right there on my Mac, so nothing gets copied from one app to another.</p>
+<p id="p-76">It takes me just a minute to organize everything from my last video and then do the initial prep for my next one.</p>
+<p id="p-77">I go from a messy desktop to a brief that I can work with.</p>
+<p id="p-78">That is skip to done.</p>
+<p id="p-79">And any is free to try with the link that I'll have in the description.</p>
+<p id="p-80">All right, so now that you know the questions to ask and the full workflow for hacking your own app, let's get into the security audit skill that helps you do it all.</p>
+<p id="p-81">So it's important that you understand what goes into this skill, but we're definitely going to just leverage something that's already out there.</p>
+<p id="p-82">Like I said earlier, if attackers move fast with AI, we better defend fast with AI as well.</p>
+<p id="p-83">And so if you want...</p>
+<h2>Part-08</h2>
+<p id="p-84">with AI as well.</p>
+<p id="p-85">And so if you wanted to create your own entire harness for hacking your own app, you can definitely feel free to do so.</p>
+<p id="p-86">But if we want to move quickly, we might as well use something that is proven, already out there for us.</p>
+<p id="p-87">This is the skill that is open sourced by Cloudflare.</p>
+<p id="p-88">It already has almost 80,000 stars on GitHub, and it goes through the exact process that I've covered with you here.</p>
+<p id="p-89">And Cloudflare even released an entire blog post going through all their strategies, which of course are built into their skill, and just their general ideas around how they find, prove, and patch vulnerabilities.</p>
+<p id="p-90">So I'll link to this in the description.</p>
+<p id="p-91">It is a very good read.</p>
+<p id="p-92">And a lot of what we see here should look familiar based on what we already talked about.</p>
+<p id="p-93">For example, their validator, which is that second agent, it cannot log findings of its own.</p>
+<p id="p-94">Its sole job is to aggressively disprove the hunter's theory.</p>
+<p id="p-95">If a hunter is allowed to create its own homework, it'll confidently validate everything it's outputs, right?</p>
+<p id="p-96">That's the core of the skill.</p>
+<p id="p-97">That's the core of what we've been talking about here.</p>
+<p id="p-98">So jumping over to the terminal now, it is incredibly easy to install this skill in any repository where you want to perform this audit.</p>
+<p id="p-99">And we'll talk about later.</p>
+<h2>Part-09</h2>
+<p id="p-100">Perform this audit.</p>
+<p id="p-101">And we'll talk about later how often you want to perform this audit as well.</p>
+<p id="p-102">So it is just a simple NPX install of a skill, just like any other skills you bring into your coding agent like Cloud Code.</p>
+<p id="p-103">And this exact command is in the readme for the skill, which I will also link to in the description.</p>
+<p id="p-104">So you install this, and then all you have to do to use it is just tell your coding agent you want to run a full security audit.</p>
+<p id="p-105">And then it'll know, okay, I should use the security audit skill from Cloudflare.</p>
+<p id="p-106">And this, by the way, is a real audit that I ran on my Archon codebase, which is my biggest open source project.</p>
+<p id="p-107">So here I told it explicitly to use the security audit skill.</p>
+<p id="p-108">Usually you don't have to be explicit and it'll know the right skill to load no matter the coding agent.</p>
+<p id="p-109">But I just wanted to be explicit here.</p>
+<p id="p-110">And then I told it where I wanted to output the report.</p>
+<p id="p-111">And then I also said there's no sandbox on this machine, so I don't want it to actually run the exploits and try to prove them fully.</p>
+<p id="p-112">If you have a sandbox available, the skill can leverage that to fully prove the exploits.</p>
+<p id="p-113">So I'm going to skip that here, maybe just do it in a separate session.</p>
+<p id="p-114">You can handle this how you want, but right here in this session, I'm simply interested in</p>
+<h2>Part-10</h2>
+<p id="p-115">Here in this session, I'm simply interested in having the hunter run and then have the validator run after to try to disprove things.</p>
+<p id="p-116">And then I'll get that final list at the end of the stuff that wasn't disproven.</p>
+<p id="p-117">Now, doing a full audit of a larger code base is obviously going to be a very large task.</p>
+<p id="p-118">And so my terminal looks like a mess here with all of the files it's writing out to and the different sub-agents that it's starting for all of the hunters.</p>
+<p id="p-119">And so this is probably what it's going to look like for your code base as well, as long as it's a decent size, but that just means it's being very comprehensive.</p>
+<p id="p-120">And so the first thing that it does is it spins up a couple of recon sub-agents.</p>
+<p id="p-121">This is just gathering context of the code base so it knows how many hunters it needs and how to prompt them specifically.</p>
+<p id="p-122">We're going to do a lot in parallel in order to scale our auditing here.</p>
+<p id="p-123">It would be way too much or it would take way too long to run one hunter at a time.</p>
+<p id="p-124">So it starts by running 12.</p>
+<p id="p-125">And then down here, after these ones finish, it actually decides to invoke even more.</p>
+<p id="p-126">So there's 18 hunters that we run in total.</p>
+<p id="p-127">Now, for the sake of simplicity, you can think of it as just a single hunter that's running.</p>
+<p id="p-128">We're really just dis-</p>
+<h2>Part-11</h2>
+<p id="p-129">a single hunter that's running, we're really just distributing things for the sake of speed.</p>
+<p id="p-130">And so it's going to find a lot of different potential exploits.</p>
+<p id="p-131">Remember, we're going to be throwing out most of these things here.</p>
+<p id="p-132">But for every exploit, we're going to kick off a verifier, because it's one verifier per exploit that needs to be disproven.</p>
+<p id="p-133">So each one of these is going to play devil's advocate.</p>
+<p id="p-134">And I'll scroll down here because there's so many logs.</p>
+<p id="p-135">At the end, it's going to have a report for which of the things were truly validated.</p>
+<p id="p-136">Now remember, it's not fully proven.</p>
+<p id="p-137">We're not running the code yet, but we're finishing the devil's advocate, and then we're going to have a final answer for, you know, what was not able to be disproven, just looking at the code.</p>
+<p id="p-138">So only one issue could be confirmed, and it is low severity.</p>
+<p id="p-139">So it didn't find a lot, but that's good, because obviously, I've ran this kind of thing on Archon a lot before.</p>
+<p id="p-140">It would be a problem if my massive open source project has a lot of real vulnerabilities.</p>
+<p id="p-141">But it's good also for this example that did find one thing, even if it is low severity.</p>
+<p id="p-142">So at this point, I have one potential vulnerability that passed scrutiny, but it's not fully proven yet.</p>
+<p id="p-143">And so at this point, you can prove it.</p>
+<h2>Part-12</h2>
+<p id="p-144">Yet.</p>
+<p id="p-145">And so at this point, you can prove it however you want.</p>
+<p id="p-146">So we prove it, we fix it, that's how we finish the cycle of hacking our own application.</p>
+<p id="p-147">And so if you have a sandbox, like I mentioned earlier, the skill can hook you directly into that to test things autonomously.</p>
+<p id="p-148">But if you want it to be a bit simpler, or you just want more control like I typically do, then you can do it in a separate session.</p>
+<p id="p-149">So right here, our security audit confirmed one bug in the auth service.</p>
+<p id="p-150">And so this is the report, so this session, you can read up on it because otherwise it doesn't have context.</p>
+<p id="p-151">And then before we fix anything, I'll want to prove it.</p>
+<p id="p-152">So simply just adding a test that logs in with the dummy username and password, saves the session cookie, logs out, and then sends the saved cookie to get slash verify.</p>
+<p id="p-153">And so just a few simple steps here to verify that this bug is truly a problem.</p>
+<p id="p-154">Now I also want to move quickly here because exactly how you prove and fix these vulnerabilities that are surfaced really depends on the vulnerabilities that are there in the first place.</p>
+<p id="p-155">So you might do unit tests or integration tests, maybe you'll have the agent go through the application actually as a user would in real time.</p>
+<p id="p-156">It's really up to you.</p>
+<p id="p-157">And the point is in this...</p>
+<h2>Part-13</h2>
+<p id="p-158">It's really up to you.</p>
+<p id="p-159">The point is, in this example, it did prove that this was a real vulnerability with the test that it created, and then it also fixed it in the same session.</p>
+<p id="p-160">So I could end with a pull request.</p>
+<p id="p-161">This is what really ends the cycle here.</p>
+<p id="p-162">I hacked my own app.</p>
+<p id="p-163">I found vulnerabilities.</p>
+<p id="p-164">I wasn't able to disprove them.</p>
+<p id="p-165">And so then I actually took the time to prove it for real and then make the fix.</p>
+<p id="p-166">So that is the skill in a nutshell.</p>
+<p id="p-167">Now, the last thing that I'd be remiss not to cover is just some rules around hacking yourself effectively, starting with how often should you do this in the first place.</p>
+<p id="p-168">Now, it really is up to you how often you hack yourself.</p>
+<p id="p-169">You can do it every pull request, maybe on a schedule, like once a week, or you can do it before each large release of your application.</p>
+<p id="p-170">You can also do it when there are external dependencies that change, like maybe a security patch to the infrastructure where you host your application.</p>
+<p id="p-171">Google actually found that attackers will sometimes turn security patches into attacks.</p>
+<p id="p-172">So that's yet another thing to be aware of.</p>
+<p id="p-173">My main recommendation, just to keep it simple, is to run this hacking yourself process before every release of your application.</p>
+<p id="p-174">You go through.</p>
+<h2>Part-14</h2>
+<p id="p-175">release of your application.</p>
+<p id="p-176">You go through cycles, right?</p>
+<p id="p-177">You do a lot of dev testing, working in feature branches, and then before you make that big push to main and production, you run this process.</p>
+<p id="p-178">And that keeps it simple because then anything that you find and patch just goes as another addition into the release that you're making.</p>
+<p id="p-179">Lastly, I feel a responsibility to say, please only use this on your own applications.</p>
+<p id="p-180">Technically, you could go and use this out in the wild.</p>
+<p id="p-181">We're thinking like attackers.</p>
+<p id="p-182">I know it's a pretty straightforward workflow overall, but it's possible.</p>
+<p id="p-183">But we have to think like attackers because they're using AI to move fast.</p>
+<p id="p-184">We need to go through this process before they do.</p>
+<p id="p-185">And so with that, please go and try the skill right now on a code base or maybe even multiple.</p>
+<p id="p-186">You probably have a lot of things that you're working on, and this needs to be a part of your process, at least something like this, or you're leaving yourself open for attacks.</p>
+<p id="p-187">And again, I will link to the skill in the description.</p>
+<p id="p-188">So I hope that you found that helpful as well as just the high-level ideas here around how we need to think like attackers so we can defend fast with AI.</p>
+<p id="p-189">If you found this useful and you're looking forward to more things on Agentic engineering and AI security,</p>
+<h2>Part-15</h2>
+<p id="p-190">things on agentic engineering and AI security, I would appreciate a like and a subscribe.</p>
+<p id="p-191">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark Text</button>
+        <button id="unmark-button">Unmark Text</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Transcripts</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <link rel="stylesheet" href="table.css" />
+</head>
+<body>
+    <div class="index-container">
+        <table class="uk-table uk-table-divider">
+            <thead><tr><th>YouTube Transcripts</th></tr></thead>
+<tbody class="uk-table-striped">
+<tr><td><a href="the best defense against this wave of ai attacks： hack yourself first (try this now).html">The Best Defense Against This Wave of AI Attacks： Hack Yourself First (Try This Now)</a></td></tr>
+<tr><td><a href="hackers are coming for your ai coding agent (lock it down now).html">Hackers Are Coming for Your AI Coding Agent (Lock It Down Now)</a></td></tr>
+</tbody>
+
+        </table>
+        <!-- Button to open the modal -->
+        <div class="index-actions">
+            <button class="uk-button uk-button-default" uk-toggle="target: #s3-modal">Open Settings</button>
+        </div>
+    </div>
+
+    <!-- Modal for AWS S3 / OpenAI Settings -->
+    <div id="s3-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h2 class="uk-modal-title">Settings</h2>
+            <form id="s3-settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key" required>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key" required>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name" required>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1" required>
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <button class="uk-button uk-button-primary" type="submit">Save</button>
+                <button class="uk-modal-close uk-button uk-button-default" type="button">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accessKey = localStorage.getItem('aws_access_key');
+            const secretKey = localStorage.getItem('aws_secret_key');
+            const bucketName = localStorage.getItem('aws_bucket_name');
+            const region = localStorage.getItem('aws_region');
+            const openaiApiKey = localStorage.getItem('tm-openai-api-key');
+            const openaiModel = localStorage.getItem('tm-openai-model') || 'gpt-4.1-nano';
+            const openaiBaseUrl = localStorage.getItem('tm-openai-base-url') || 'https://api.openai.com/v1/';
+            // set values from local storage
+            if (accessKey) document.getElementById('access-key').value = accessKey
+            if (secretKey) document.getElementById('secret-key').value = secretKey
+            if (bucketName) document.getElementById('bucket-name').value = bucketName 
+            if (region) document.getElementById('region').value = region
+            if (openaiApiKey) document.getElementById('openai-api-key').value = openaiApiKey
+            document.getElementById('openai-model').value = openaiModel
+            document.getElementById('openai-base-url').value = openaiBaseUrl
+            addProgressPercentage()
+        });
+
+        document.getElementById('s3-settings-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get the input values
+            const accessKey = document.getElementById('access-key').value;
+            const secretKey = document.getElementById('secret-key').value;
+            const bucketName = document.getElementById('bucket-name').value;
+            const region = document.getElementById('region').value;
+            const openaiApiKey = document.getElementById('openai-api-key').value;
+            const openaiModel = document.getElementById('openai-model').value || 'gpt-4.1-nano';
+            const openaiBaseUrl = document.getElementById('openai-base-url').value || 'https://api.openai.com/v1/';
+
+            // Save settings to local storage
+            localStorage.setItem('aws_access_key', accessKey);
+            localStorage.setItem('aws_secret_key', secretKey);
+            localStorage.setItem('aws_bucket_name', bucketName);
+            localStorage.setItem('aws_region', region);
+            localStorage.setItem('tm-openai-api-key', openaiApiKey);
+            localStorage.setItem('tm-openai-model', openaiModel);
+            localStorage.setItem('tm-openai-base-url', openaiBaseUrl);
+
+            // Close the modal
+            UIkit.modal('#s3-modal').hide();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            const visibilityState = document.visibilityState;
+            switch (visibilityState) {
+                case 'visible':
+                    addProgressPercentage();
+                    break;
+            }
+        });
+
+        function addProgressPercentage() {
+            anchors = document.querySelectorAll('table > tbody > tr > td > a');
+            anchors.forEach(elem => {
+                scrollPercentageKey = new URL(elem.href).pathname.slice(1) + '/scroll-percentage';
+                scrollPercentage = localStorage.getItem(scrollPercentageKey)
+                if (scrollPercentage) {
+                    elem.textContent = elem.textContent.replace(/ \(\d+%\)$/, '') + ` (${scrollPercentage}%)`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
