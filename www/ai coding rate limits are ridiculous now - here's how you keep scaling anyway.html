@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Coding Rate Limits are RIDICULOUS Now   Here's How You Keep Scaling Anyway</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>AI Coding Rate Limits are RIDICULOUS Now - Here's How You Keep Scaling Anyway</h1>
+<h2>Part-01</h2>
+<p id="p-1">This week, I've hit my Claude code rate limit way faster than I ever have before, and I'm not even doing that much more work.</p>
+<p id="p-2">This is my max $200 a month plan, and the worst part is, I also have a $200 a month pro subscription for Codex, and I've almost exhausted that limit as well.</p>
+<p id="p-3">And both of them aren't going to reset for another three or four days.</p>
+<p id="p-4">And so if you thought it was just you hitting your rate limits faster, don't worry, it's not.</p>
+<p id="p-5">We're all suffering from this, and unfortunately, we knew this was coming.</p>
+<p id="p-6">It's been a trend this entire year, our rate limits getting worse.</p>
+<p id="p-7">But it's just finally come to a point where I can't just be more efficient with my token usage.</p>
+<p id="p-8">I mean, it's ridiculous that I have to wait three to four more days before I even have a reset on my max plans.</p>
+<p id="p-9">So over the past half year, I've been doing a lot of experimentation with using different models, especially open ones, in my AI coding workflows.</p>
+<p id="p-10">But now that's gone from just experimentation to, okay, I absolutely need this as a crucial part of everything that I'm doing.</p>
+<p id="p-11">I mean, look, the proof is right here, and that's</p>
+<h2>Part-02</h2>
+<p id="p-12">Look, the proof is right here.</p>
+<p id="p-13">And that's not just me.</p>
+<p id="p-14">As an industry, when we get more into harness engineering and loop engineering and software factories, whatever your AI coding workflow looks like, we're trying to scale the output with our coding agents.</p>
+<p id="p-15">But now, even more than before, the biggest limiter is just the number of tokens that we can spend.</p>
+<p id="p-16">That is why we need to strategize and figure out for our larger AI coding workflows, not single agent, where do we absolutely need the largest and most capable LLM versus other places where we can use something that is smaller, cheaper, faster, and still get basically the same output quality.</p>
+<p id="p-17">And yes, that is possible.</p>
+<p id="p-18">Trust me, I've been deep in the lab this week, expanding on all the research I've been doing this year, figuring out for a traditional AI coding workflow where you have your planning, implementing, validating, and reviewing, where do we need the best LLM versus where do we not?</p>
+<p id="p-19">That's the big question to answer right now so you don't hit your rate limit three days into your weekly reset.</p>
+<p id="p-20">So for all the testing that I've done this week, I've done it with my AI software factory.</p>
+<p id="p-21">I've covered this system a lot on my channel.</p>
+<h2>Part-03</h2>
+<p id="p-22">I've covered this system a lot on my channel recently.</p>
+<p id="p-23">It takes all my best practices for AI coding with planning and implementing and validating.</p>
+<p id="p-24">It packages it up into a complete system where I can send in a scope of work and it just builds and validates everything without me in the loop at all.</p>
+<p id="p-25">It's the ultimate test of how autonomous can we make AI coding while still keeping it reliable.</p>
+<p id="p-26">But more importantly for this video, it allows me to very easily test different combinations of large language models with the full development cycle.</p>
+<p id="p-27">So what I've been doing is building a bunch of different applications with the AI software factory, including this video game that I'll show you today.</p>
+<p id="p-28">It just makes for a nice and visual core example, but all the other things that I built, the results I got is pretty much the same as what I got with the different combinations for this game.</p>
+<p id="p-29">So building the same game, but with only open models using Claude and using Codex.</p>
+<p id="p-30">A lot of other testing that I did as well, but these are the three core columns.</p>
+<p id="p-31">And so essentially, I just took the best model from each group, right?</p>
+<p id="p-32">Or with open models, deep sea.</p>
+<h2>Part-04</h2>
+<p id="p-33">Right, or with open models, DeepSeek V4.1 Flash is pretty much the best of the best.</p>
+<p id="p-34">So if we look at like the live LLM benchmarks here, as far as open models go with that open tag, DeepSeek V4.1 Flash is the best right now.</p>
+<p id="p-35">And then for Claude, Claude Fable 5.1 Max effort is the best.</p>
+<p id="p-36">And then for Codex, GPT-6 Astra Max effort is the best.</p>
+<p id="p-37">And so going back here for my core testing with open models, I'm using DeepSeek Flash for planning and reviewing, and then GLM 5.3 Flash for the implementation.</p>
+<p id="p-38">And I actually did this as a baseline where I used it for implementation for every single test.</p>
+<p id="p-39">And then for Claude, using Fable for planning and reviewing, and then for Codex, using Astra.</p>
+<p id="p-40">The most important thing here is you'll notice I'm always using the more capable LLM for planning and reviewing, and then the smaller model for building.</p>
+<p id="p-41">This is something that I've determined in my experimentation this week and a lot of what I was doing earlier this year as well.</p>
+<p id="p-42">The most important step of your AI coding workflow is always the plan step.</p>
+<p id="p-43">If you have a well-written plan,</p>
+<h2>Part-05</h2>
+<p id="p-44">If you have a well-written plan, the implementer following that doesn't even have to be that capable of an LLM to pretty much get the best results possible, right?</p>
+<p id="p-45">Like using Fable for planning and implementation gets you essentially the same results as using Fable for planning and Sonnet for implementation.</p>
+<p id="p-46">So that, you'll see that very intentionally laid out in all the testing I show you today.</p>
+<p id="p-47">And by the way, for implementation, generally that's the most token-heavy part of your workflow.</p>
+<p id="p-48">So for using the smaller model for that, that is what prevents us from hitting our rate limits super quickly.</p>
+<p id="p-49">Now, obviously for some work, if it's very, very difficult and unexplored, you might want to use a large model for everything.</p>
+<p id="p-50">And I don't do this in my software factory, but if you do have human-in-the-loop, really small and bounded tasks, you can use an open model for literally everything.</p>
+<p id="p-51">So there's different combinations that make sense in different situations, but this is generally what I recommend.</p>
+<p id="p-52">And I'll show you a lot of my testing that has led to this, but for me, my favorite flow right now, my favorite combination, is to use GPT-6 Astro.</p>
+<h2>Part-06</h2>
+<p id="p-53">is to use GPT-6 Astra for the planning and the review, and then GLM 5.3 Flash for the super fast and cheap implementation.</p>
+<p id="p-54">This is my core workflow for everything that I'm doing right now with my software factory and even outside of that.</p>
+<p id="p-55">The sponsor of today's video is Scrimba, and they just released something incredible called Explain.</p>
+<p id="p-56">You ask a question, and it gives back a fully narrated video lesson in two to three seconds, built live while you watch, and it plugs right into Codex and Claude Code.</p>
+<p id="p-57">So now over in Claude Code, I do slash MCP.</p>
+<p id="p-58">We can see I have Scrimba Explain connected.</p>
+<p id="p-59">It was just a single command to do this.</p>
+<p id="p-60">And so now I can ask Claude Code to make an explainer for anything.</p>
+<p id="p-61">And so I thought this would be a neat demo here to show it making a Scrimba explainer for a more complicated pull request from my open source project Archon.</p>
+<p id="p-62">So here Claude reads the diff.</p>
+<p id="p-63">It builds up the lesson, and then it streams to Scrimba slide by slide.</p>
+<p id="p-64">So I get the link right away.</p>
+<p id="p-65">I can watch it as it builds the explainer.</p>
+<p id="p-66">And I gotta say, the explainer that I got back here.</p>
+<h2>Part-07</h2>
+<p id="p-67">I gotta say, the explainer that I got back here at the end, it genuinely impressed me.</p>
+<p id="p-68">Let me show you.</p>
+<p id="p-69">So this is the original pull request that I made the explainer for, and then here is the video.</p>
+<p id="p-70">So I'll just shut up for a second and play a couple of the clips here.</p>
+<p id="p-71">PR 3,416 gives three adapters one shared way to persist message is the contract that the CLI adapter and the web adapter implement.</p>
+<p id="p-72">The work history loses it without an error.</p>
+<p id="p-73">Fix lives in core.</p>
+<p id="p-74">The helper accepts any object, which lets the headless platform pass its structurally identical work.</p>
+<p id="p-75">Okay, cool.</p>
+<p id="p-76">So I'm not going to play the entire thing, obviously, but yeah, it sounds great.</p>
+<p id="p-77">And it's breaking things down really nice and simple for me.</p>
+<p id="p-78">I love it.</p>
+<p id="p-79">Explain also works from ChatGPT and as a Chrome extension for any article.</p>
+<p id="p-80">Give Explain a try for free with my link in the description.</p>
+<p id="p-81">Now, the question you might have at this point is how exactly do we build a larger AI coding workflow where we're using different models and providers?</p>
+<p id="p-82">Because maybe you want to implement it in the same way I am.</p>
+<p id="p-83">You want to experiment like I am, whatever it is.</p>
+<p id="p-84">There are a lot of...</p>
+<h2>Part-08</h2>
+<p id="p-85">Like I am, whatever it is, there are a lot of different ways you can do this.</p>
+<p id="p-86">The most manual but simple way is just to have each coding agent output a handoff document as markdown, so you feed that into the next model or the next coding agent.</p>
+<p id="p-87">And so you just go through one at a time, opening up different coding agent sessions.</p>
+<p id="p-88">There are also harnesses out there like Omnigen that make it very easy to work with models and different providers in this way.</p>
+<p id="p-89">But what I do for my AI software factory and my coding workflows in general is I simply use my open source harness builder, Archon.</p>
+<p id="p-90">This makes it really easy for us to build these workflows that I've been running hundreds of times the last week to combine different models and providers.</p>
+<p id="p-91">So for every single test that I ran, every single combination of models, the shape always looks like this as an Archon workflow.</p>
+<p id="p-92">And I'll show you what the workflows look like in a little bit.</p>
+<p id="p-93">So the input is always a GitHub issue that describes what we want to build.</p>
+<p id="p-94">Then I have the most powerful model do the planning, like GPT-6 Astra as my favorite.</p>
+<h2>Part-09</h2>
+<p id="p-95">Astra as my favorite, we take that plan, and then within the Archon workflow, we automatically pass that into the next node, which is GLM 5.3 Flash doing the implementation.</p>
+<p id="p-96">And then we have Astra review, and then any findings, it sends back to GLM to correct, and we have that loop with obviously max retries, and then we have the check at the end, which is just running our tests, making sure the build is green before we do the merge at the end of the software factory.</p>
+<p id="p-97">And so this is a pretty traditional AI coding workflow.</p>
+<p id="p-98">There's nothing crazy here.</p>
+<p id="p-99">This is the exact shape for every single test I ran.</p>
+<p id="p-100">There are also a lot of different ways to access open models for our AI coding workflows, but my favorite recently, especially because Archon supports this, is to use Pi as the AI coding agent harness, and then for accessing the LLMs, using Neon's AI gateway.</p>
+<p id="p-101">I've always loved Neon.</p>
+<p id="p-102">I love their Postgres database solution.</p>
+<p id="p-103">They've been adding a lot of other really cool AI features as well, like AI gateway, and all their other new backend features, like object storage, authentication, and functions.</p>
+<p id="p-104">But yeah, for right now...</p>
+<h2>Part-10</h2>
+<p id="p-105">Authentication and functions.</p>
+<p id="p-106">But yeah, for right now, I'm using AI Gateway, which gives us really reliable and at cost access to pretty much every open model that you could hope for.</p>
+<p id="p-107">So for example, we have Kimi K3.</p>
+<p id="p-108">What else do we have here?</p>
+<p id="p-109">We got GLM 5.3 Flash, which I've been talking about a lot.</p>
+<p id="p-110">And so this is just my easy way to access all the models that I need within my Archon workflows and with Pi.</p>
+<p id="p-111">But regardless of how I am accessing these open models, the important thing is that I am.</p>
+<p id="p-112">I'm not just using Astra or Fable for everything like a lot of us are tempted to do.</p>
+<p id="p-113">And you can do this setup with anything.</p>
+<p id="p-114">You don't even need Archon.</p>
+<p id="p-115">It's my tool.</p>
+<p id="p-116">It's free and open source, and I use it to run the AI software factory.</p>
+<p id="p-117">But also, I'm not telling you, you have to go use my tool at all, right?</p>
+<p id="p-118">Like this is just what I've been doing for my experimentation to give these results to you and help you think about what models to use, what combination.</p>
+<p id="p-119">And so for my Archon workflows, this is a bit of a simplified view, but pretty much every single one of them looks like this, right?</p>
+<p id="p-120">We have the planning step at first, where we're using the more powerful model, and then we take that plan, Markdown dock,</p>
+<h2>Part-11</h2>
+<p id="p-121">We take that plan markdown document as a handoff to go into the build step with the cheaper model, like GLM 5.3 flash through neon, and then review with more powerful again, and then fix anything that came up with the cheaper model.</p>
+<p id="p-122">This is the shape, even beyond my experimentation here, for just generally how I work with coding agents now.</p>
+<p id="p-123">Okay, so I wanted to spend good time explaining my workflow, my experimentation, and the models that I recommend, but now I want to get into the actual game with you as the core example here, just to give you a visualization of the results that I've been getting across all the different apps I've been building.</p>
+<p id="p-124">This, again, like I said at the start of the video, is very much the results I got no matter what I was building.</p>
+<p id="p-125">And so the first version of the game looks terrible.</p>
+<p id="p-126">As you can probably guess, this is what I built with only open models.</p>
+<p id="p-127">And so, by the way, this game is an idea from a friend.</p>
+<p id="p-128">It's really cool, so I thought I'd put this through the factory.</p>
+<p id="p-129">It's a weather chasing, like storm chasing game on Neptune.</p>
+<p id="p-130">It's actually multiplayer.</p>
+<p id="p-131">We can have different people join and man the stations here.</p>
+<p id="p-132">I won't set that up right now, but it's a pretty comprehensive game that it gave us that PRD into the software factory.</p>
+<h2>Part-12</h2>
+<p id="p-133">Does that PRD into the software factory.</p>
+<p id="p-134">And so this version of the game, I used Open Models, so DeepSeek v4.1 Flash for the planning and reviewing, and then for the building, I used GLM 5.3 Flash.</p>
+<p id="p-135">Now the visuals are so bad you can't even really tell that I'm moving.</p>
+<p id="p-136">There's a couple of clouds you can see outside the windows, but yeah, you can see the heading changing in the top left as I'm turning around as the pilot.</p>
+<p id="p-137">But overall, this isn't even really a good starting point for a game.</p>
+<p id="p-138">And then for the next version of the game, this one was built entirely with Claude, because I wanted to show you an example here where we aren't using Open Models at all.</p>
+<p id="p-139">I used Claude Fable 5.1 to build this entire thing.</p>
+<p id="p-140">And yes, for the sake of tokens, I couldn't do something super comprehensive, so I unfortunately wasn't able to make something that looks like super beautiful, but I mean, this still looks pretty good.</p>
+<p id="p-141">Definitely a lot better than just the Open Models.</p>
+<p id="p-142">And let me go over to the pilot here.</p>
+<p id="p-143">I wish I could run, but I'll go over to the pilot and show you that things look a lot better.</p>
+<p id="p-144">Like if I take the controls here and I change the heading.</p>
+<h2>Part-13</h2>
+<p id="p-145">And I uh changed the heading.</p>
+<p id="p-146">You'll see that, like, I mean, it's a little bit choppy, but I'm moving towards the clouds.</p>
+<p id="p-147">And then when I go forward, the clouds are actually getting closer.</p>
+<p id="p-148">Like the navigation on the planet is actually working pretty well here.</p>
+<p id="p-149">It'd be cool to show you all the other stations as well, but it would take a lot of time.</p>
+<p id="p-150">The point is that Cloud Table 5.1, it did a pretty good job for the very initial proof of concept for this game.</p>
+<p id="p-151">I didn't allow that many tokens, but yeah, it's pretty good.</p>
+<p id="p-152">The next version of the game, I am genuinely impressed.</p>
+<p id="p-153">Not that it's, like, actually amazing, but the fact is, I used GLM 5.3 flash to write every single line of code in this version of the game.</p>
+<p id="p-154">And then for the planning and reviewing, I used GPT-6 Astra.</p>
+<p id="p-155">And so this version of the game was about four times less tokens, or like, less cost overall because I'm using GLM for the implementation.</p>
+<p id="p-156">And it plays pretty much the same.</p>
+<p id="p-157">Actually, the moving is even smoother here, going towards the clouds.</p>
+<p id="p-158">I would say this</p>
+<h2>Part-14</h2>
+<p id="p-159">going towards the clouds, I would say this version of the game actually is better, even though I was using an open model to write every single line of code.</p>
+<p id="p-160">So of course, it helps to have Astro review, but I'm still saving a ton on my cost slash rate limit by using this combination of models.</p>
+<p id="p-161">And so, yeah, a little bit of a cheesy game, very much just a proof of concept, but the point here is this is the results that I got for pretty much every application that I built.</p>
+<p id="p-162">And remember, going back to the live bench here, Claude Fable 5.1 and GPT-6 Astro, they're pretty close in capability.</p>
+<p id="p-163">And so it's pretty awesome that we were able to build even a little bit of a better game and other apps with this combination compared to just using Claude.</p>
+<p id="p-164">That is the proof you need.</p>
+<p id="p-165">You don't always have to have the best large language model for every step of your process.</p>
+<p id="p-166">It is well worth your time, and I hope I've really proved it here, to analyze your AI coding workflow, figure out where you need the best model and where you don't, because that is what's going to prevent you from jacking up your rate limits for your subscriptions.</p>
+<h2>Part-15</h2>
+<p id="p-167">backing up your rate limits for your subscriptions like Claude and a Codex.</p>
+<p id="p-168">And so my AI software factory is how I've been doing all my testing, how I run my workflows now.</p>
+<p id="p-169">But whatever you're currently doing, this lesson applies.</p>
+<p id="p-170">Like you should really explore open models at this point, because it's becoming clear that we can't always run on our frontier models.</p>
+<p id="p-171">So I hope that you found this testing interesting.</p>
+<p id="p-172">As I'm going through all these different combinations, building out different apps, if you did, I would really appreciate a like and a subscribe.</p>
+<p id="p-173">Follow along as I continue to build out my software factory and test these combinations.</p>
+<p id="p-174">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark Text</button>
+        <button id="unmark-button">Unmark Text</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>
