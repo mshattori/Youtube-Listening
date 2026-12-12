@@ -55,23 +55,18 @@ let lastTouchTime = 0;
 
 function bindButtonListeners() {
     const markButton = document.querySelector('#mark-button');
-    const unmarkButton = document.querySelector('#unmark-button');
 
-    if (!markButton || !unmarkButton) {
+    if (!markButton) {
         return;
     }
 
     markButton.removeEventListener('click', onMarkSelection);
     markButton.removeEventListener('touchstart', onMarkSelection);
-    unmarkButton.removeEventListener('click', onUnmarkSelection);
-    unmarkButton.removeEventListener('touchstart', onUnmarkSelection);
 
     markButton.addEventListener('click', onMarkSelection);
-    unmarkButton.addEventListener('click', onUnmarkSelection);
 
     if (isTouchDevice()) {
         markButton.addEventListener('touchstart', onMarkSelection, { passive: false });
-        unmarkButton.addEventListener('touchstart', onUnmarkSelection, { passive: false });
     }
 }
 
@@ -108,7 +103,7 @@ function savePosition() {
     localStorage.setItem(scrollPercentageKey, scrolled.toFixed(0));
 }
 
-// Function to handle the highlighting process
+// Function to handle toggling highlights (Mark / Unmark) on the current selection
 function onMarkSelection(event) {
     // Prevent duplicate events (touch triggers a synthetic click on some devices)
     if (shouldIgnoreClick(event)) {
@@ -116,42 +111,48 @@ function onMarkSelection(event) {
     }
     updateLastTouchTime(event);
     event.preventDefault();
-    console.log(`Highlighting selection: ${event.type}`);
+    console.log(`Toggling highlight selection: ${event.type}`);
+
     let selection = window.getSelection();
-    if (selection.rangeCount > 0) {
-        let range = selection.getRangeAt(0);
-        
-        // Check if range is valid and not empty
-        if (range.collapsed) {
-            showAlert('No text selected.');
-            return;
-        }
-
-        // Trim the range to remove leading/trailing whitespace
-        range = trimRange(range);
-        if (!range) {
-            showAlert('No valid text selected.');
-            return;
-        }
-
-        // Check for overlaps with existing highlights
-        if (hasOverlappingHighlight(range)) {
-            showAlert('Overlapping highlights are not allowed.');
-            return;
-        }
-
-        // Add highlight using CSS Custom Highlight API or fallback
-        if (supportsCustomHighlight) {
-            addHighlightWithAPI(range);
-        } else {
-            addHighlightWithSpan(range);
-        }
-
-        saveHighlights();
-        selection.removeAllRanges(); // Clear selection
-    } else {
+    if (!selection || selection.rangeCount === 0) {
         showAlert('No text selected.');
+        return;
     }
+
+    let range = selection.getRangeAt(0);
+    if (range.collapsed) {
+        showAlert('No text selected.');
+        return;
+    }
+
+    // If selection overlaps an existing highlight, unmark it
+    const highlightToRemove = findOverlappingHighlight(range);
+    if (highlightToRemove) {
+        if (supportsCustomHighlight) {
+            removeHighlightWithAPI(highlightToRemove);
+        } else {
+            removeHighlightWithSpan(range);
+        }
+        saveHighlights();
+        selection.removeAllRanges(); // Clear selection to prevent accidental re-mark
+        return;
+    }
+
+    // Otherwise, trim leading/trailing whitespace and add highlight
+    range = trimRange(range);
+    if (!range) {
+        showAlert('No valid text selected.');
+        return;
+    }
+
+    if (supportsCustomHighlight) {
+        addHighlightWithAPI(range);
+    } else {
+        addHighlightWithSpan(range);
+    }
+
+    saveHighlights();
+    selection.removeAllRanges(); // Clear selection
 }
 
 function addHighlightWithAPI(range) {
@@ -228,33 +229,6 @@ function rangesOverlap(range1, range2) {
     const comparison = range1.compareBoundaryPoints(Range.START_TO_END, range2);
     const comparison2 = range1.compareBoundaryPoints(Range.END_TO_START, range2);
     return comparison > 0 && comparison2 < 0;
-}
-
-function onUnmarkSelection(event) {
-    // Prevent duplicate events (touch triggers a synthetic click on some devices)
-    if (shouldIgnoreClick(event)) {
-        return;
-    }
-    updateLastTouchTime(event);
-    event.preventDefault();
-    let selection = window.getSelection();
-    if (selection.rangeCount > 0) {
-        let range = selection.getRangeAt(0);
-        
-        // Find overlapping highlight to remove
-        const highlightToRemove = findOverlappingHighlight(range);
-        
-        if (highlightToRemove) {
-            if (supportsCustomHighlight) {
-                removeHighlightWithAPI(highlightToRemove);
-            } else {
-                removeHighlightWithSpan(range);
-            }
-            saveHighlights();
-        } else {
-            showAlert('Selected text is not highlighted.');
-        }
-    }
 }
 
 function updateLastTouchTime(event) {

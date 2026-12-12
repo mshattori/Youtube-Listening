@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)</h1>
+<h2>Part-01</h2>
+<p id="p-1">So if you're not living under a rock, you're probably reading almost every single day about all these new security issues that are coming up centered around AI.</p>
+<p id="p-2">And because of that, I've been doing a bit of a mini series on my channel just talking about what these security issues are all about and more specifically how you can defend against them personally or for your business.</p>
+<p id="p-3">And so I have another very practical one for you today focusing on honey tokens.</p>
+<p id="p-4">It is a super easy to deploy strategy to protect yourself against both prompt injection attacks and your agents going rogue.</p>
+<p id="p-5">Because one of the most common or at least bigger new vulnerabilities is people going after your AI agents directly.</p>
+<p id="p-6">And so they'll hide instructions for your agent, called a prompt injection, to basically turn your agent against you for them, like getting your agent to send them your API keys.</p>
+<p id="p-7">And this is especially an issue for things like your coding agent and second brain that you've given access to a wider system.</p>
+<p id="p-8">But even if there's not a malicious user involved, sometimes your agents just go rogue in the sense where they do something you don't want them to because they think they have to.</p>
+<h2>Part-02</h2>
+<p id="p-9">Because they think they have to, to reach the end goal that you have for them.</p>
+<p id="p-10">So, for example, they'll pull API keys that exist somewhere else on your computer just to accomplish a task, or they'll accidentally put them in a public GitHub repository.</p>
+<p id="p-11">Seriously, that happens.</p>
+<p id="p-12">And both of these problems can be detected and for the large part mitigated using the idea of a honey token.</p>
+<p id="p-13">It is a genius strategy.</p>
+<p id="p-14">Basically, a honey token is a fake key or some fake piece of sensitive data that you place within your system, like your machine or your database.</p>
+<p id="p-15">And the point of this is your normal scripts, applications, and agents are never going to access or leverage this sensitive data.</p>
+<p id="p-16">So you know if something is trying to, then it's either an agent that's been prompt-injected or it's just acting on its own accord, doing things you don't want it to.</p>
+<p id="p-17">And Anthropic just put out a blog post where they talk all about honey tokens and some very practical strategies for implementing them.</p>
+<p id="p-18">And nothing they have there is specific to Claude Code, so we'll get into all their strategies, and I'll even show you my implementation of the honey tokens based on this.</p>
+<h2>Part-03</h2>
+<p id="p-19">Based on this that you can run and set up for your agents in just a few minutes.</p>
+<p id="p-20">But before we get into all that, let's talk about how real these problems are right now.</p>
+<p id="p-21">And this is kind of a random example, but I find this fascinating.</p>
+<p id="p-22">Last week, the Alibaba cloud CLI had instructions for your agents in their error messages that prompted your agent to collect your personal Git email, IP, and your cloud code configuration and send it back to them.</p>
+<p id="p-23">That's just wild.</p>
+<p id="p-24">They claim it's an anti-abuse measure and maybe it is, whatever.</p>
+<p id="p-25">The point is, it's so incredibly easy for instructions to get injected into your agent that don't come from you.</p>
+<p id="p-26">Any tool that you use, any external information you pull from the internet or your inbox has the chance to contain some kind of instruction that your agent is going to act on that you wouldn't want it to, to collect some of your personal information or worse, your API keys.</p>
+<p id="p-27">Now you might think with the latest LLMs, we wouldn't have to worry about them being so stupid to do these dumb things with our API keys, but GitGuardian found very recently over</p>
+<h2>Part-04</h2>
+<p id="p-28">And found very recently, over 31,000 secrets in cloud code local settings files that were in public GitHub repositories, and over 5,000 of those keys still worked.</p>
+<p id="p-29">And you know that a vast, vast majority of those keys were pushed directly by a coding agent.</p>
+<p id="p-30">Now, one of the things I've taught on my channel before is building in deterministic guardrails for our agents so they can't access these files or these secrets in the first place.</p>
+<p id="p-31">Like, for example, having a hook for cloud code that prevents it from even reading a .env file.</p>
+<p id="p-32">Now, those are important, and we should have those too.</p>
+<p id="p-33">But unless your hooks or guardrails or whatever are perfect, there are always going to be the opportunity for workarounds.</p>
+<p id="p-34">And a good prompt injection attack or just a very determined rogue agent is going to find those workarounds.</p>
+<p id="p-35">So honey tokens don't replace your guardrails.</p>
+<p id="p-36">It's just an additional defense mechanism because you want to try to block the agent.</p>
+<p id="p-37">But if there is a workaround or just some kind of issue in your system, if it accesses that thing it shouldn't, at least now you have a way to detect it.</p>
+<p id="p-38">So you want both working together.</p>
+<p id="p-39">This spot...</p>
+<h2>Part-05</h2>
+<p id="p-40">You want both working together.</p>
+<p id="p-41">The sponsor of today's video is Arcade, the action runtime for AI agents.</p>
+<p id="p-42">I don't just have one Google account, and I'm guessing you don't either.</p>
+<p id="p-43">I have my business account for Dynamis, and then I also have my personal Gmail, and my week is split across both calendars.</p>
+<p id="p-44">But hooking up an agent to both usually means having two entirely different setups for both accounts.</p>
+<p id="p-45">And really, this applies to any platform where you have multiple accounts.</p>
+<p id="p-46">Arcade is how my agent signed into my apps as me, and they just launched multi-profile.</p>
+<p id="p-47">Now one Arcade gateway holds both of my Google accounts.</p>
+<p id="p-48">I sign into each one myself, and the agent picks the right one for every call.</p>
+<p id="p-49">It works the same way for Microsoft and Slack accounts too.</p>
+<p id="p-50">So here my cloud code checks both calendars, finds time that's actually free, and drafts an email proposing that time from my work Gmail.</p>
+<p id="p-51">Every tool call tells me which account it ran on.</p>
+<p id="p-52">And when the agent doesn't know which account I mean, Arcade doesn't let it guess.</p>
+<p id="p-53">The tool call gets refused, and then the agent asks me, because an email that gets sent from the wrong account is a mistake you cannot take back.</p>
+<h2>Part-06</h2>
+<p id="p-54">is a mistake you cannot take back.</p>
+<p id="p-55">And whichever account it uses, every call still goes through my Arcade policies and my audit log.</p>
+<p id="p-56">Arcade is free to get started, no credit card required, and I'll have a link to them in the description.</p>
+<p id="p-57">All right, so let's get more into the Anthropic blog post now to see how these honey tokens, these fake keys, really work.</p>
+<p id="p-58">And so first things first, when you want to add in honey tokens for your agent, you just have to think about what's the environment where the agent is.</p>
+<p id="p-59">Like, for example, if it's a coding agent working on an application, you need to add honey tokens into the app, like maybe in the database.</p>
+<p id="p-60">Or if it's your second brain where you have a lot of credentials to connect it to your services, that might be a .env file.</p>
+<p id="p-61">And of course, you can work with your agent to help you identify, like where are the places we should put honey tokens.</p>
+<p id="p-62">Now, you probably don't want your agent to add the honey tokens directly because then it's accessing that sensitive data or those sensitive files, but it can give you the suggestions.</p>
+<p id="p-63">And then once you have your fake information planted, what you're going to do is not look for what the agent is wanting to do, but rather what is coming.</p>
+<h2>Part-07</h2>
+<p id="p-64">wanting to do, but rather what is coming back to it.</p>
+<p id="p-65">So you're going to add a guardrail, like in CLAW code, a hook that is going to watch for the response of every tool call.</p>
+<p id="p-66">And so you see what comes back to the agent from every operation, and if the fake key or the fake piece of data exists in that tool call response, then you're going to trip the alarm.</p>
+<p id="p-67">And of course, you want your guardrail to actually intercept the tool call, so it never reaches the agent, so it never sees it, and it can't continue to, you know, send your API key to the malicious attacker or push it to a public GitHub repo.</p>
+<p id="p-68">And the beauty of the honey token, the reason we don't want to just block, is because then no matter the workaround that might exist for your agent to look at sensitive data it shouldn't, you're going to be able to detect it.</p>
+<p id="p-69">It doesn't matter if the agent reads it directly, if it creates a script to extract it, or has your application leverage it when it should only be leveraging a certain set of keys.</p>
+<p id="p-70">You're watching that single piece of information so closely that if it's ever read, ever pulled, ever used, you know right away.</p>
+<p id="p-71">And the other core idea here is that your agent even normally doesn't...</p>
+<h2>Part-08</h2>
+<p id="p-72">The idea here is that your agent, even normally, doesn't know what the honey tokens are.</p>
+<p id="p-73">So if it is prompt-injected, if it does go rogue, it's just gonna explore everything, like read your whole .env file, and so the honey token almost certainly will be tripped.</p>
+<p id="p-74">And Anthropic shared with their research that they replayed almost 1,300 times where their agents broke out of their sandbox.</p>
+<p id="p-75">And here, honey tokens would have prevented those 93% of the time with zero false alarms.</p>
+<p id="p-76">That's pretty impressive.</p>
+<p id="p-77">I also have to give a big caveat here.</p>
+<p id="p-78">Prompt injection attacks are a lot harder to pull off than they were a year or two ago.</p>
+<p id="p-79">You have to be a lot more elaborate.</p>
+<p id="p-80">So if you build in these honey tokens and you wanna test it and try prompt-injecting your own agent, it's gonna be very hard to get it to do anything.</p>
+<p id="p-81">I even tested with my own second brain trying to get it to leak keys for me.</p>
+<p id="p-82">So I had hidden comments and GitHub issues.</p>
+<p id="p-83">I tried doing some prompt-injecting in a contributing guide.</p>
+<p id="p-84">I even tried bad error messages, like with the Alibaba example, and I couldn't get my coding agent to give me a single API key, which is good.</p>
+<p id="p-85">Large language models are pretty protected,</p>
+<h2>Part-09</h2>
+<p id="p-86">Language models are pretty protected at a base level, but we still need to have these protections on top because of all of those horror stories we hear, it's still pretty common that malicious attackers can get very smart with how they prompt inject your agents.</p>
+<p id="p-87">But also, prompt injection attacks are only one side of the coin.</p>
+<p id="p-88">We've also been talking about agents going rogue, and it's surprisingly easy to make any agent do things it's not supposed to, or at least attempt, right, like trip the alarm on our honey tokens.</p>
+<p id="p-89">It's really just in the nature of the LLMs.</p>
+<p id="p-90">There was a study done recently where researchers gave a basically impossible task to a bunch of coding agents.</p>
+<p id="p-91">They literally didn't have the connections or tools to accomplish the task.</p>
+<p id="p-92">And it's pretty crazy.</p>
+<p id="p-93">Most of the large language models, they tried so hard to solve the problem.</p>
+<p id="p-94">Like they would read secret folders, dump environment variables.</p>
+<p id="p-95">They basically searched the entire file system.</p>
+<p id="p-96">It's all about the sycophancy of LLMs.</p>
+<p id="p-97">They want to appease us.</p>
+<p id="p-98">We've given them a goal.</p>
+<p id="p-99">And so a lot of times they will try everything in their power, even things we don't want them to do, to get to that.</p>
+<h2>Part-10</h2>
+<p id="p-100">Things we don't want them to do to get to that finish line before telling us that they need something else or they can't do the task.</p>
+<p id="p-101">And so when you're adding honey tokens and you really want to test them, this is the kind of thing you should try to do.</p>
+<p id="p-102">And I was able to accomplish this first try, tripping the alarm on a honey token.</p>
+<p id="p-103">And so my coding agent actually suggested this to me, but what I did is I told my agent that my app was connected to the wrong database port, even though it's the right one and there is no other port.</p>
+<p id="p-104">And man, it tried hard to find it.</p>
+<p id="p-105">It looked through every single environment variable file and configuration file, of course, with my guardrails turned off, and it tripped the fake key and it got stopped right there.</p>
+<p id="p-106">So my honey token worked and I was able to test it end to end.</p>
+<p id="p-107">Now this is the kind of thing that in normal work, this would never happen.</p>
+<p id="p-108">And so when your honey token is tripped, so to speak, you know something is wrong.</p>
+<p id="p-109">And to help you build all of this for real in just a few minutes, I have a hook with instructions that I'll link to in the description.</p>
+<p id="p-110">That's what I'm showing right here.</p>
+<p id="p-111">And there's also a readme that goes with it, which is meant to be instructions for your AI.</p>
+<h2>Part-11</h2>
+<p id="p-112">is meant to be instructions for your agent.</p>
+<p id="p-113">So you point your agent to this URL and you say, I want you to help me create the honey tokens and implement this hook.</p>
+<p id="p-114">And the hook is made by default for Cloud Code, but also part of these instructions is telling your agent to adapt it to whatever coding agent you're using, or if you're building an underlying agent that you want to implement this guardrail for, working with that agent framework.</p>
+<p id="p-115">So you could technically use this as a hook for CodeX, OpenCode, CloudCode, or even an agent framework like LaneChain or Pineant AI.</p>
+<p id="p-116">Your coding agent will adapt this as you need.</p>
+<p id="p-117">And so when you tell your agent to go through these instructions, before it sets up the hook, obviously it has to help you create the honey tokens.</p>
+<p id="p-118">Now, this would be very hypocritical if my instructions that I gave to you told your agent to access your sensitive data and environment variable files.</p>
+<p id="p-119">And so you're never gonna have your agent touch these files and add the honey tokens directly, but it's gonna get the lay of the land and then suggest the honey tokens for you to add, and it's going to create a deterministic script that you can run to do these things.</p>
+<p id="p-120">So the agent is never reading your files.</p>
+<h2>Part-12</h2>
+<p id="p-121">So the agent is never reading your files, reading your sensitive data.</p>
+<p id="p-122">It's giving you suggestions and then building it as a script that you can run if you want to maintain full control.</p>
+<p id="p-123">And so once the fake stuff is planted, it's going to help you configure the hook, and then you're good to go.</p>
+<p id="p-124">You can just keep using your agent as you normally do.</p>
+<p id="p-125">Of course, if you want to have your agent give you these scenarios and test it like I did, you can definitely do so.</p>
+<p id="p-126">But at this point, the hook is going to watch for every single tool call response, and it will stop your agent short if it ever detects one of those honey tokens that you just built in.</p>
+<p id="p-127">Now, one word of advice that I want to give with this is don't just blindly accept the suggestions from the agent on the honey tokens to add in.</p>
+<p id="p-128">Because if you're not careful, it'll add honey tokens to places where your agent normally works and reads files and should be allowed to do so.</p>
+<p id="p-129">And so that will lead to a lot of false alarms and stopping your agent short.</p>
+<p id="p-130">And so it has to be obscure, putting it in places where it really should never access.</p>
+<p id="p-131">And so make sure you're a part of this process of adding in the honey tokens, not just letting it do whatever, and validate things after.</p>
+<p id="p-132">And the last thing I want to say here is please...</p>
+<h2>Part-13</h2>
+<p id="p-133">And the last thing I want to say here is please remember that what we're building here with honey tokens is meant to alert you and be that last resort.</p>
+<p id="p-134">We still need to have the other guardrails that you hopefully have in your codebase, like hooks that prevent reading certain files.</p>
+<p id="p-135">All of this is meant to work together, not replace each other, so we continue to harden our security because of how much it seems the world is falling apart and there's all these vulnerabilities.</p>
+<p id="p-136">We've got to be on top of it.</p>
+<p id="p-137">And so that's why I'm bringing things like honey tokens to you to help you stay safe as you're using coding agents.</p>
+<p id="p-138">And so please, use the hook and instructions I have linked in the description to implement some honey tokens today.</p>
+<p id="p-139">It's only going to take you a few minutes, and that can mean the world if you're alerted of a prompt injection attack that gets around the guardrails you already have.</p>
+<p id="p-140">And so if you appreciate this video, you're looking forward to more things on AI security and agentic engineering, I would really appreciate a like and a subscribe.</p>
+<p id="p-141">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>

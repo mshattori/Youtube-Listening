@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claude Has Outgrown Your Claude Code Setup (Fix This Now)</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>Claude Has Outgrown Your Claude Code Setup (Fix This Now)</h1>
+<h2>Part-01</h2>
+<p id="p-1">Every skill, rule, hook, sub-agent that you have for your coding agent is either there because you need to teach it something about your codebase or the model couldn't do something on its own.</p>
+<p id="p-2">And a majority of the time, believe it or not, it's the latter.</p>
+<p id="p-3">We build scaffolding around our AI coding assistant to make up for its shortcomings.</p>
+<p id="p-4">But as large language models get better and better, a lot of the scaffolding actually becomes dead weight.</p>
+<p id="p-5">In fact, sometimes it can even hurt the performance of your coding agents.</p>
+<p id="p-6">And the worst part is, nothing's going to tell you that some of your scaffolding has become dead weight.</p>
+<p id="p-7">Once in a while, you have to be proactive to essentially do an audit of your AI layer, as I call it.</p>
+<p id="p-8">And luckily for us, Anthropic has shipped a new feature to Claude Code, a new official skill called the harness audit.</p>
+<p id="p-9">And this is exactly the tool that we need to run once in a while to make sure that the AI layer of our project is up to date with what new large language models really need.</p>
+<p id="p-10">And so in this video, I'll talk more about why we need this in the first place, and then how the skill works.</p>
+<p id="p-11">And I'll show you a real example of running this on one of my actual projects.</p>
+<p id="p-12">So let's start by getting in.</p>
+<h2>Part-02</h2>
+<p id="p-13">So let's start by getting into why you should care about running this in the first place.</p>
+<p id="p-14">And if you've never done anything like this before, I can guarantee that after the next few minutes, you're gonna look at your subagents and skills and rules, everything in your AI layer quite differently, because most of what we set up for our coding agent is a bet.</p>
+<p id="p-15">Now, not everything is.</p>
+<p id="p-16">Sometimes we're just teaching the coding agent how to work with our code base.</p>
+<p id="p-17">And that's important no matter how capable the large language model is.</p>
+<p id="p-18">But everything else, and this is a majority here, is an assumption that we're making about what the model can't do on its own.</p>
+<p id="p-19">And this is exactly how Anthropic puts it.</p>
+<p id="p-20">I mean, think about it this way.</p>
+<p id="p-21">The bet here is that every time we invest time into making a rule or a skill or a subagent, whatever that thing is, we're saying that there is a shortcoming in the large language model.</p>
+<p id="p-22">So without this thing we're building, it won't perform as well on our code base.</p>
+<p id="p-23">And so we need to write explicit instructions to fill the gap, or at least we think we have to.</p>
+<p id="p-24">And a lot of times we did before.</p>
+<p id="p-25">Here's a perfect example.</p>
+<p id="p-26">Back in the day with Sonnet 4.5, feels like a light.</p>
+<h2>Part-03</h2>
+<p id="p-27">The Sonnet 4.5 feels like a lifetime ago.</p>
+<p id="p-28">It was a large language model that would rush to wrap things up whenever it thought it was running out of context.</p>
+<p id="p-29">And so one company, Cognition, actually built hooks that would inject context at the start and end of every turn, basically just telling it like, hey, make sure that you take your time here and validate all of your changes.</p>
+<p id="p-30">But then Anthropic built context resets for this same problem.</p>
+<p id="p-31">They taught that to the new Opus 4.5 model when that came out after Sonnet 4.5, and then this problematic behavior was just gone.</p>
+<p id="p-32">So in their own words, Cognition's resets were just dead weight.</p>
+<p id="p-33">We were bloating the context of the large language model now with things that didn't help at all.</p>
+<p id="p-34">And by the way, this doesn't just apply to newer versus older models.</p>
+<p id="p-35">It even applies to different levels of models in the same generation.</p>
+<p id="p-36">For example, Anthropic encourages you to build things like hooks and skills to teach Haiku 5.5 how to verify its own changes.</p>
+<p id="p-37">But then they specifically encourage against that for Opus 5. So they're both newer large language models, but we have the opposite advice here.</p>
+<p id="p-38">And that's simply because small-</p>
+<h2>Part-04</h2>
+<p id="p-39">advice here.</p>
+<p id="p-40">And that's simply because smaller models just need more help.</p>
+<p id="p-41">And so if the model is older or just less capable, you need more of that harness.</p>
+<p id="p-42">But newer and very capable large language models, they just seem to have a sort of internal harness.</p>
+<p id="p-43">So they know intrinsically to validate their changes every time and plan before they build and things like that.</p>
+<p id="p-44">Now, there's a lot of research that shows that the larger harness we build around the coding agent still matters a lot, even for the most capable large language models.</p>
+<p id="p-45">But it's just some of that harness that you built before is definitely dead weight now.</p>
+<p id="p-46">And the fix for this that we're going to cover in the rest of this video is to ablate your setup.</p>
+<p id="p-47">And I love that word, ablation.</p>
+<p id="p-48">Basically, what it means is we're going to take certain parts out of our AI layer, like skills and rules, and we're going to run the real task with and without those things and see if anything actually got worse.</p>
+<p id="p-49">And the harness audit skill we're going to cover in a little bit is the tool to help you identify what is actually worth taking out of the AI layer to test.</p>
+<p id="p-50">And then, of course, we'll use our coding agent to run these tests as well, because otherwise doing that manual...</p>
+<h2>Part-05</h2>
+<p id="p-51">tests as well, because otherwise doing that manually would be very tedious.</p>
+<p id="p-52">Now, this idea of ablation, it is not brand new.</p>
+<p id="p-53">A few months ago, Boris Cherny, the creator of Claude code, he said about every six months you should ablate your entire AI layer, like delete everything and see how good the model does on its own.</p>
+<p id="p-54">Now, I don't recommend that approach.</p>
+<p id="p-55">I'd rather take some things away and test versus delete everything and add back in, but it's the same idea.</p>
+<p id="p-56">So I think Boris's approach was kind of exaggerated for effect, but it was still good.</p>
+<p id="p-57">I made a video covering it.</p>
+<p id="p-58">I had a skill called ablate AI layer.</p>
+<p id="p-59">But the thing is, myself back then, a lot of people, we were very focused on sharpening the global rules specifically, the claw.md file.</p>
+<p id="p-60">But what this new Claude code harness audit skill gives is something much more comprehensive that looks at the entire scaffolding around our coding agent, because there's a risk that any of it is dead weight now.</p>
+<p id="p-61">The sponsor of today's video is Sonar.</p>
+<p id="p-62">A few months ago, I showed you Sonar's Hunter agent.</p>
+<p id="p-63">It goes after bugs that traditional scanners can't pattern match, like broken access control and business logic.</p>
+<h2>Part-06</h2>
+<p id="p-64">broken access control, and business logic flaws, and it even found six bugs in one of my own repos.</p>
+<p id="p-65">But a list of findings doesn't fix anything.</p>
+<p id="p-66">Somebody still has to go through the work, and that's how a codebase ends up with a massive backlog.</p>
+<p id="p-67">Now Sonar hands those findings straight to its remediation agent.</p>
+<p id="p-68">I filter my issues down to what's fixable by an agent, select the hunter findings, and click fix with agent.</p>
+<p id="p-69">It works from the whole repository, not just the flagged lines, because a business logic flaw is rarely in just one place.</p>
+<p id="p-70">Each finding gets its own pull request, and it checks the fix before opening it.</p>
+<p id="p-71">And if CI fails on that PR, it reads the logs and tries again.</p>
+<p id="p-72">And it also never merges anything on its own.</p>
+<p id="p-73">It does the fixing, and then I decide what ships, and that's the rule I'd run all my coding agents by.</p>
+<p id="p-74">Both Sonar's Hunter and Remediation agents are available on the SonarQube cloud-paid plans, and SonarQube Cloud itself is free for private projects up to 50,000 lines of code.</p>
+<p id="p-75">I'll have a link to them in the description.</p>
+<p id="p-76">So now let's get into how you can run this Cloud code harness audit yourself, and it...</p>
+<h2>Part-07</h2>
+<p id="p-77">Cloud Code harness audit yourself, and it's super easy because it ships directly with Cloud Code.</p>
+<p id="p-78">So there's no other plugin or GitHub repo that you have to install.</p>
+<p id="p-79">You run slash cloud API harness audit.</p>
+<p id="p-80">That's it.</p>
+<p id="p-81">And it goes through every piece of your setup and sorts it into four buckets.</p>
+<p id="p-82">Things the model now does on its own, settings to retune for the new model, values you should measure, and the facts the model can't know.</p>
+<p id="p-83">And that last bucket there, it's the knowledge only you have, right?</p>
+<p id="p-84">Like those are the things custom to your project that even the most capable LLMs still need to know about.</p>
+<p id="p-85">But everything else is up for us to adjust.</p>
+<p id="p-86">And that first bucket is the thing that has what's up for removal.</p>
+<p id="p-87">These are the things that we'd want to ablate because the model doesn't need those instructions anymore.</p>
+<p id="p-88">Now, the most important thing that I want you to understand here is this skill in no way is trying to make your setup smaller.</p>
+<p id="p-89">So your permission checks, your security layer, your validation approach, all of those things, the model is never going to recommend removing these things when we run this skill.</p>
+<p id="p-90">It's only going to recommend ablating the things that are now redundant because what the large language model knows.</p>
+<h2>Part-08</h2>
+<p id="p-91">Now redundant because what the large language model knows is the same as the instructions we have in the AI layer.</p>
+<p id="p-92">And so with that, let me show you a real example of me running this audit on one of my code bases.</p>
+<p id="p-93">And so for the sake of demo here, I made a clone of my AI tutor application, and this is exactly how I work.</p>
+<p id="p-94">I have my AI layer here where I have my claw.md.</p>
+<p id="p-95">I have about 20 skills for my agentic coding workflows, and then I have about six sub-agents and eight hooks.</p>
+<p id="p-96">Now, I did plant a couple of issues in the AI layer here just to give a more robust demo of what the harness will find.</p>
+<p id="p-97">But everything I've put in for a reason and would apply to a lot of large language models.</p>
+<p id="p-98">Like for example, a test verifier, it used to tell you it was done with failing tests, and it would drift from rules, especially with longer sessions, so I have a reminder hook as well.</p>
+<p id="p-99">And so of course, with this AI layer, I now just go into Claw code and run slash clawApi harness audit on the entire setup, and it only took about five minutes to come back with around 20 findings.</p>
+<p id="p-100">And also because this is so fast, one thing that I like to do is run it a few-</p>
+<h2>Part-09</h2>
+<p id="p-101">One thing that I like to do is run it a few times and then only act on the things that show up most of the time or all of the time.</p>
+<p id="p-102">And this is great because large language models are very sycophantic.</p>
+<p id="p-103">If you've run this kind of thing before, you know that large language models know exactly what you're looking for.</p>
+<p id="p-104">You want a list of findings.</p>
+<p id="p-105">So it's gonna work its butt off to get that, even if that means being way too nitpicky.</p>
+<p id="p-106">So that's why I like to just address the big things that come up repeatedly.</p>
+<p id="p-107">But of course, even if you do want to just run this once, it's still gonna give you a great list to work from.</p>
+<p id="p-108">These are the things that you should consider ablating and running that test where you take parts of your AI layer out, you run a test verifier, spin up a code reviewer sub-agent, and I even had a hook that automatically ran all the tests.</p>
+<p id="p-109">And so a lot of times, my tests were run multiple times after every implementation.</p>
+<h2>Part-10</h2>
+<p id="p-110">run multiple times after every implementation.</p>
+<p id="p-111">Now, of course, a lot of this made sense before, even with something like Opus 4.5, because the models would not always check their own work.</p>
+<p id="p-112">But now with more capable models like Fable 5.2, Opus 5.5, I can certainly oblate a lot of this.</p>
+<p id="p-113">Now, one thing I would definitely want to keep is the hook that runs all the tests after each implementation, because then I have an absolute guarantee that when the model says it's done, the checks are all green.</p>
+<p id="p-114">And then there's my code reviewer sub-agent.</p>
+<p id="p-115">It was pinned to Opus 4.1, which was retired in August.</p>
+<p id="p-116">I'm kind of embarrassed to admit that, but I never kept this skill up to date, and so the audit found that for me.</p>
+<p id="p-117">It's not really something to oblate, but it's that second bucket of I can retune some of the things in my AI layer to be up to date with the latest models.</p>
+<p id="p-118">And then another problem with my code reviewer sub-agent is that I had explicit instructions to only bring the most important things to my attention and then ignore the rest.</p>
+<p id="p-119">And this was very nice with Opus 4.1 at the time, because that model was way too verbose and nitpicky, so it would bring dozens of things to my attention.</p>
+<p id="p-120">But now with newer models,</p>
+<h2>Part-11</h2>
+<p id="p-121">Things to my attention.</p>
+<p id="p-122">But now with newer large language models, they don't suffer from that anymore.</p>
+<p id="p-123">And so these instructions could really hurt because then it's gonna bring less to my attention things that a newer model would want to bring up that would probably be useful for me to know about.</p>
+<p id="p-124">And the last couple of examples that are useful here are the crutches that I used to have to solve in my AI layer.</p>
+<p id="p-125">Like, for example, a hook that would repeat my rules, or at least the core ones, on every single prompt.</p>
+<p id="p-126">And I had the instructions in my implement skill to always use to do right and update it after every task.</p>
+<p id="p-127">And then my favorite one here, the claw.md says, keep going no matter what, because even OpenAI 4.5 would keep stopping halfway.</p>
+<p id="p-128">It's one of those super frustrating things we would deal with all the time before, but it's just not really a problem with the latest LLMs.</p>
+<p id="p-129">And so in the end, there's a lot of different things that the Harness audit found.</p>
+<p id="p-130">But what I really appreciate is that it never pointed out things to remove that are specific to my setup.</p>
+<p id="p-131">Anything in that fourth bucket where it's, you know, my validation approach or the security checks that I have built in, it wanted to keep all of that, which is exactly</p>
+<h2>Part-12</h2>
+<p id="p-132">to keep all of that, which is exactly in line with what I was hoping for.</p>
+<p id="p-133">These are the things that we always want to have in our rules and sub-agents and skills, because without it, the coding agent has to burn tokens every single session, rediscovering our commands and validation approaches and our codebase structure, that sort of thing.</p>
+<p id="p-134">Now, I want to end with one word of warning.</p>
+<p id="p-135">There is one big piece that I don't agree with that the Harnis audit skill often recommends.</p>
+<p id="p-136">It makes the claim that with newer large language models, we can a lot of times have very long-running sessions that just rely on auto-compaction.</p>
+<p id="p-137">I don't agree with this.</p>
+<p id="p-138">I still think that it is way more optimal to have very granular, focused, smaller sessions for the individual steps of our AI coding workflows.</p>
+<p id="p-139">And there's a lot of recent research that shows that this is still important.</p>
+<p id="p-140">Agents actually make faster progress when you have a lot of smaller sessions that make up your larger workflow, like one session for planning, and then a handoff document that goes to a session for building, and then another session for validation, that kind of thing.</p>
+<p id="p-141">So if you have that in your AI coding workflows and the audit surfaces that and says you should change.</p>
+<h2>Part-13</h2>
+<p id="p-142">The audit surfaces that and says you should change it, I would actually keep, but otherwise, I have agreed with everything that the harness audit skill has brought to my attention.</p>
+<p id="p-143">And so I would encourage you to go and run this skill right now.</p>
+<p id="p-144">I mean, almost all of us are using cloud code or at least have it for one of our coding agents.</p>
+<p id="p-145">So as long as your cloud code is up to date, you're going to have immediate access to this.</p>
+<p id="p-146">And for anything that it surfaces, brings to your attention, you can run a test.</p>
+<p id="p-147">You can literally just in that same conversation say, Okay, cloud, now I want you to run a test.</p>
+<p id="p-148">I want you to implement the same thing, like the same GitHub issue twice, but once without this part of the AI layer and once with it, and then compare and see if we've lost any performance.</p>
+<p id="p-149">And if you really want to get fancy, you can even create a larger harness that takes all these suggestions, runs all these tests, and evaluates things autonomously just to help you make your AI layer more modern very easily.</p>
+<p id="p-150">And that's basically what my oblate AI layer skill does that I covered earlier on my channel that I'll also link to in the description.</p>
+<p id="p-151">So a couple of resources that I got for you there.</p>
+<p id="p-152">And so with that, if you appreciate this video, you're looking forward to more things on Cloud Code and...</p>
+<h2>Part-14</h2>
+<p id="p-153">Looking forward to more things on Cloud Code and agentic engineering, I'd really appreciate a like and a subscribe.</p>
+<p id="p-154">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>
