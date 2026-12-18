@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>If We Can Code ＂100x＂ Faster With AI, Why Don’t We Ship 100x Faster？</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>If We Can Code "100x" Faster With AI, Why Don’t We Ship 100x Faster?</h1>
+<h2>Part-01</h2>
+<p id="p-1">If AI is so powerful for coding, how come it can still be so hard to actually finish an application?</p>
+<p id="p-2">I see this all the time, and I've fallen into this trap myself, where I build a lot that never ends up seeing the light of day or just never becomes useful.</p>
+<p id="p-3">You're probably told all the time that at least with the right setup with AI, we can build 10, even 100 times faster.</p>
+<p id="p-4">And that might be true, but it also doesn't mean in any way that you're shipping useful things 100 times faster.</p>
+<p id="p-5">But why is that?</p>
+<p id="p-6">And that's the question I want to answer today.</p>
+<p id="p-7">I'll also talk about some strategies to bridge that gap so not only are you building quickly, but you're also shipping useful things quickly.</p>
+<p id="p-8">And that's the most important in the end.</p>
+<p id="p-9">Now, even if you have a really good system and you think you have it all figured out, there's always going to be that big danger with LLMs and coding agents that I call the slop machine.</p>
+<p id="p-10">It is always going to be so tempting to go deep down that rabbit hole of over-engineering everything because everything is so easy to build.</p>
+<p id="p-11">So often, reality is very different from expectations because we can build so quickly, we try to build everything, and that has this sort of</p>
+<h2>Part-02</h2>
+<p id="p-12">Build everything, and that has this sort of inverse effect where sometimes it can actually take longer to get the truly useful things out because we're just creating so much.</p>
+<p id="p-13">And so a lot of times when you have this new feature or new application you want to build, you might think to yourself, like, OK, yeah, I can knock this out by next week.</p>
+<p id="p-14">But then as you're creating it, your coding agent is suggesting things, you have ideas you just want to try, and before you know it, you've been building for a month and you've totally lost sight of that core thing that you wanted to build in the first place.</p>
+<p id="p-15">And now you built all the bells and whistles on top, most of them not even anything worth shipping.</p>
+<p id="p-16">Before generative AI, as a software engineer, I had to think long and hard about everything I was about to build and if it's really worth my time.</p>
+<p id="p-17">But now with coding agents and my software factories, because I can build anything overnight or over lunch, I just hand it tasks, sometimes without planning enough, and I just see what happens.</p>
+<p id="p-18">That is the slop machine.</p>
+<p id="p-19">And as much as I hate to admit it, sometimes I fall into that trap even when I do have a larger harness to help me plan things out more deeply.</p>
+<p id="p-20">And I'll get into solutions in a little bit, but I also just want...</p>
+<h2>Part-03</h2>
+<p id="p-21">solutions in a little bit, but I also just want to say that there's a lot of nuances to this problem.</p>
+<p id="p-22">Like you might think that as you're building the core thing, you might have your coding agent try a couple of random ideas just to build out a proof of concept.</p>
+<p id="p-23">And you think to yourself, like, okay, this isn't gonna waste any time because if I don't like what it built, I can just scrap it and keep focusing on the main thing.</p>
+<p id="p-24">But the problem is it never really works like that.</p>
+<p id="p-25">And I've been there myself.</p>
+<p id="p-26">You build something and then you get kind of invested in it because you use the tokens, you spent some time planning, you like a couple of things or you wanna keep expanding it.</p>
+<p id="p-27">Something is gonna keep leading you down that rabbit hole where now you're distracted from the main thing.</p>
+<p id="p-28">For example, I might be building an MVP for an application focusing on a single target user, but then I start to get distracted thinking about how I could have it so they could invite coworkers into their space.</p>
+<p id="p-29">And so I'm spending a ton of time building this, justifying it to myself because eventually I might need this, but all the while I'm building this out while I haven't even validated if the core application is useful to my target user.</p>
+<p id="p-30">Now, notice that I'm starting to use project manager</p>
+<h2>Part-04</h2>
+<p id="p-31">I'm starting to use project manager-esque language like target user, and that's because principles from product management is what gets us to the solution to this problem.</p>
+<p id="p-32">We need to be the project manager for our coding agents, making the decisions around everything that we're building.</p>
+<p id="p-33">And so no matter what you are creating, if it's an application for yourself, you are your own user, or if you're just building an MVP with a target user in mind, maybe you already have a production application, no matter what it is, that next thing we're building, the MVP, the release, we need to have in mind, who is the target user and what is their problem that we're solving?</p>
+<p id="p-34">Everything we build needs to be directed towards that single goal and how we're going to measure it.</p>
+<p id="p-35">Anything else is not worth shipping right now.</p>
+<p id="p-36">Okay, cool.</p>
+<p id="p-37">So let's get practical now.</p>
+<p id="p-38">So the bigger the application you're envisioning, and I want you to think big with AI, the more problems you are trying to solve.</p>
+<p id="p-39">And so the way to simplify this both for yourself and your coding agents is to answer the question, what is the one problem that we can solve right now that would make it so that...</p>
+<h2>Part-05</h2>
+<p id="p-40">right now, that would make it so that myself or my target user would immediately start using the application.</p>
+<p id="p-41">What is the minimal thing we can build to have that strong base where it's already useful?</p>
+<p id="p-42">So when I go to plan anything with my coding agents, it's really a two-part process.</p>
+<p id="p-43">Because at first, I still need to give it that massive brain dump of everything that I'm envisioning and all the problems that I wanna solve, especially for greenfield development, even for larger releases with brownfield.</p>
+<p id="p-44">But then after, I'm going to hone in on that single problem for that single target user.</p>
+<p id="p-45">What's the thing that we're going to solve right now?</p>
+<p id="p-46">And that's gonna be at the forefront of the plan and the main thing that goes into the implementation.</p>
+<p id="p-47">And so especially to orient our coding agents for going forward, at the very top of my main planning document, my PRD, I'm going to explicitly state the single problem that we're solving for this next set of work and how we're going to measure success in production.</p>
+<p id="p-48">So not only are we focused on one thing, but we're going to deploy it.</p>
+<p id="p-49">We're going to make sure that it's working as intended for ourselves or our users before we even go and build.</p>
+<h2>Part-06</h2>
+<p id="p-50">For our users before we even go and build the next thing.</p>
+<p id="p-51">That is how we stay focused on that one problem and keep our coding agents focused on this as well because this single document is the source of truth for our priorities for everything we're building.</p>
+<p id="p-52">And of course, this skill that I'm showing on screen to walk through this process, I'll have linked to in the description.</p>
+<p id="p-53">I want to stay pretty high level in this video.</p>
+<p id="p-54">So we're not going to get deep into it, but I want to give you the tools so your agent can help you work in this way.</p>
+<p id="p-55">And really the ideas here, you can apply to any way you're already planning with your agents.</p>
+<p id="p-56">And so in a little bit, I'll get into some more concrete strategies for how we plan out the success measuring and the problems.</p>
+<p id="p-57">But first I want to give you an example.</p>
+<p id="p-58">So let's say I'm building an invoicing app for freelancers.</p>
+<p id="p-59">My agent can test that we sent a payment reminder, right?</p>
+<p id="p-60">Like I can just go and look at production data.</p>
+<p id="p-61">And so the question I can ask myself is did more invoices actually get paid on time?</p>
+<p id="p-62">So I can look at what percentage of last month's invoices were overdue.</p>
+<p id="p-63">So let's say I look at this data and I'm not happy with it.</p>
+<p id="p-64">And so for the next release that I plan out, the single problem that I list at the top.</p>
+<h2>Part-07</h2>
+<p id="p-65">The single problem that I list at the top of the PRD is too many invoices are going overdue.</p>
+<p id="p-66">And to measure success, I want to cut that in half next month.</p>
+<p id="p-67">And that's also going to be very easy for me to measure because I can just go and look at the database again.</p>
+<p id="p-68">In this example, I'm setting myself up for a lot of success because I'm defining the problem very explicitly that's going to help every user on my platform, and I know exactly how to make sure that this release truly helped.</p>
+<p id="p-69">The sponsor of today's video is Macpaw and Anae, their AI assistant that lives right on your Mac.</p>
+<p id="p-70">When someone opens up an issue on my open source project, Archon, I have to obviously plan out the work before I go and just write the code.</p>
+<p id="p-71">And so usually that means going into my coding agent, pulling the issue number, giving it to my agent, having it create the plan, and then bringing that out into my project before I work on the issue.</p>
+<p id="p-72">So now I stay on the issue in Chrome and use Anae wand on it.</p>
+<p id="p-73">This one in particular is asking for the Archon trigger install to work on Windows and Linux, not just Mac.</p>
+<p id="p-74">And so I ask Anae for a step-by-step plan.</p>
+<p id="p-75">And what I get back is eight sections.</p>
+<h2>Part-08</h2>
+<p id="p-76">And what I get back is eight sections, and it's very comprehensive, starting with how the macOS version works, and then how I can port that to Windows and Linux.</p>
+<p id="p-77">And I really like that it ends with acceptance criteria, because that's exactly what I'd hand to a coding agent next, and AI really knows how I work.</p>
+<p id="p-78">And then I ask it to save that as a checklist in the Archon issue folder.</p>
+<p id="p-79">It asks before writing to the file.</p>
+<p id="p-80">I allow it, and then the checklist is there.</p>
+<p id="p-81">And AI is right there on my Mac next to the issue, so nothing got pasted back and forth.</p>
+<p id="p-82">From a fresh issue to a checklist I can start checking off, that is skip to done.</p>
+<p id="p-83">Try NA for free.</p>
+<p id="p-84">I'll have a link to it in the description.</p>
+<p id="p-85">Now, one of the most important underlying themes here is your success needs to be measurable.</p>
+<p id="p-86">And so one of the things that I do when I plan out the release with my agent upfront, is I actually have it write the query or whatever to measure success before anything is shipped.</p>
+<p id="p-87">And so if it's able to collect the data that it needs to determine success, then I'm good to go.</p>
+<p id="p-88">Otherwise, I have to plan out how we can add a column or a table or whatever to the database so the data becomes readily available.</p>
+<h2>Part-09</h2>
+<p id="p-89">database so the data becomes readily available.</p>
+<p id="p-90">So I add that into the release because measuring the success is just as important as building the feature in the first place.</p>
+<p id="p-91">So going back to the invoicing app example, maybe I never actually set it up so that my database stores when payment reminders are sent.</p>
+<p id="p-92">And that's a huge problem because the problem that I'm solving here of invoices are overdue too often, when I ship features to solve for that now I don't even have a way to collect the data to know if I shipped the right thing.</p>
+<p id="p-93">And this would definitely encourage the slop machine.</p>
+<p id="p-94">I don't really have a way to measure it, so I'm just gonna keep building more and more and more ideas that I have to make it so invoices get paid more timely.</p>
+<p id="p-95">That's the beauty of having a clear problem and a way to measure success.</p>
+<p id="p-96">First of all, all this is guidelines for our Coding Agent, but also, we are going to feel less of a need to overcompensate.</p>
+<p id="p-97">We can build the minimal thing and know that's all we need instead of just overengineering, trying to solve the problem in multiple ways.</p>
+<p id="p-98">I also want to give a minute here to talk about things that we build for ourselves.</p>
+<p id="p-99">Because a lot of times we do that, we're using Coding Agents to create tools or automations for our own business.</p>
+<h2>Part-10</h2>
+<p id="p-100">Tools or automations for our own business, things to use internally.</p>
+<p id="p-101">And here we're not going to have some kind of, you know, fancy query for production data or a way to measure success in production.</p>
+<p id="p-102">The simple test for this is once you build that base of that new feature, do you continue to use it still after a week or two?</p>
+<p id="p-103">And I have unfortunately done this myself all the time, where I build out something like for my second brain that I just start ignoring after a week, even if it is constantly giving me updates and reminders.</p>
+<p id="p-104">And the temptation here is to think like, Okay, I just have to tweak this, and then tweak this, and then it'll become useful, but that is going to lead you down that rabbit hole of something that probably is just worth scrapping.</p>
+<p id="p-105">And so you just need to be aware.</p>
+<p id="p-106">Whenever you're planning something out, you're solving a problem for yourself, build the base of it, and if that base after a week isn't something that's still useful to you, just give up on it.</p>
+<p id="p-107">Sometimes you have to quit on the things you're building because you're building so much.</p>
+<p id="p-108">And so now this begs the question for yourself or your users, when you encounter problems, how do you know it's really worth solving?</p>
+<p id="p-109">Especially because...</p>
+<h2>Part-11</h2>
+<p id="p-110">It's worth solving, especially because coding agents are always going to bring a million different things to your attention.</p>
+<p id="p-111">Here's bugs that need to be fixed, things that have to be refactored, problems your users might run into.</p>
+<p id="p-112">It can become so overwhelming.</p>
+<p id="p-113">And so the question to ask yourself and your coding agents for any individual issue is who's going to run into this and what is going to happen to them?</p>
+<p id="p-114">And you can use this as a filter because if barely anyone's going to run into something or what happens to them is not bad at all, then you probably should heavily deprioritize that with the sea of issues that you're going to have to sift through with any software you're building.</p>
+<p id="p-115">And so once you have some of those problems picked and implemented, the way that you measure success is either by querying production data, like I talked about earlier, or another thing you can do that's very powerful is A/B testing.</p>
+<p id="p-116">And this is another one of those things where it's just classic project management principles now applied to how we're working with coding agents and using coding agents to help us run these A/B tests.</p>
+<p id="p-117">And so for example, there's a company, Veriform, that published a case study.</p>
+<p id="p-118">The problem they wanted to solve is we are not converting enough.</p>
+<h2>Part-12</h2>
+<p id="p-119">Solve is we are not converting enough, selling enough on our site.</p>
+<p id="p-120">And they had the idea of, let's just make the site more responsive.</p>
+<p id="p-121">If it's more engaging, more people are going to buy.</p>
+<p id="p-122">And so then they set up an A/B test.</p>
+<p id="p-123">They sent some of their visitors to the faster version of the site once they implemented, and some to the old version.</p>
+<p id="p-124">And sales actually went up 8% on the faster and more engaging version of the site, which is especially powerful because it's the exact time frame that we're measuring the success of the new site versus the old one.</p>
+<p id="p-125">So A/B testing is always a good idea to have in your back pocket, especially because coding agents make it so easy to set up and run these tests.</p>
+<p id="p-126">And so either you know right away you want to A/B test, so you say, all right, Claude, all right, Codex, help me plan this out and run this.</p>
+<p id="p-127">Or you can ask it, like, would A/B testing be a good way to measure the success of this problem we're solving?</p>
+<p id="p-128">And how would you set it up?</p>
+<p id="p-129">And of course, I got to end by talking about the worst case scenario.</p>
+<p id="p-130">Let's say you query production data or you finish your A/B test and it turns out you didn't solve the problem at all.</p>
+<p id="p-131">Well, then, of course, it's time to go back to the drawing board.</p>
+<h2>Part-13</h2>
+<p id="p-132">It's time to go back to the drawing board.</p>
+<p id="p-133">Actually talk to your users or your coding agent and just devise, like, what is the next way we can try to solve this problem?</p>
+<p id="p-134">And so, yeah, it might take a little bit more time to go through a couple of these cycles, but at least here, you're not just throwing everything at the wall right away.</p>
+<p id="p-135">Sometimes the slop machine is tempting because then it's like, okay, I have five different ideas that might help.</p>
+<p id="p-136">Let's just try all of them.</p>
+<p id="p-137">But then the problem is if something works, you don't really know what does.</p>
+<p id="p-138">So at least here, we're able to identify what is the minimal thing that actually solves our problem, even if it means we have to go through a cycle or two.</p>
+<p id="p-139">But also, a lot of times, you don't have to go through these cycles.</p>
+<p id="p-140">You plan it well with your agent, you know what you're going for, and you ship it to production.</p>
+<p id="p-141">And it's right the first time, or maybe you just have to, with those production signals, build a little bit on top.</p>
+<p id="p-142">But the important thing here is you built just what you or your users need and not a ton more.</p>
+<p id="p-143">You didn't waste your tokens, you didn't waste your time, you didn't go down a rabbit trail.</p>
+<p id="p-144">I would much rather be very focused in what I'm building and watch it play out and iterate as needed versus just trying to build everything and solve.</p>
+<h2>Part-14</h2>
+<p id="p-145">versus just trying to build everything and solve the problem in every way imaginable.</p>
+<p id="p-146">And I would highly encourage you to do the same.</p>
+<p id="p-147">Remember, state your problem clearly, your single problem and who you're solving it for, and how you're going to measure success in production.</p>
+<p id="p-148">And so, I hope that you found this video very useful, just super important product manager principles and how you can apply it to AI, because no matter how advanced you are, the slot machine is always a temptation.</p>
+<p id="p-149">And so these are just important strategies to keep in mind no matter how you plan with AI right now.</p>
+<p id="p-150">And so if you appreciate this video and you're looking forward to more things on agentic engineering, I'd really appreciate a like and a subscribe.</p>
+<p id="p-151">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>

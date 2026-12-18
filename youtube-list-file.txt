@@ -1,3 +1,4 @@
+/Users/mshattori/Dev/youtube-audio-downloader/downloads/Listening-Material/transcript/If We Can Code ＂100x＂ Faster With AI, Why Don’t We Ship 100x Faster？.md
 /Users/mshattori/Dev/youtube-audio-downloader/downloads/Listening-Material/transcript/How Anthropic Actually Uses Claude Code on Their Hardest Problems (Copy This).md
 /Users/mshattori/Dev/youtube-audio-downloader/downloads/Listening-Material/transcript/Claude Has Outgrown Your Claude Code Setup (Fix This Now).md
 /Users/mshattori/Dev/youtube-audio-downloader/downloads/Listening-Material/transcript/Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now).md
