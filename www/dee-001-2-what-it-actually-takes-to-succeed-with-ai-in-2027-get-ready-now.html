@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DEE-001-2 What It Actually Takes To Succeed With AI In 2027 Get Ready Now</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>DEE-001-2 What It Actually Takes To Succeed With AI In 2027 Get Ready Now</h1>
+<!-- dee-cross-link -->
+<p id="p-1"><a href="dee-001-1-what-it-actually-takes-to-succeed-with-ai-in-2027-get-ready-now.html">← DEE-001-1 What It Actually Takes To Succeed With AI In 2027 Get Ready Now</a></p>
+<h2>Part 1 Script (Source: Part-03)</h2>
+<p id="p-2">My first big bet for AI in 2027 is that software factories are going to become the norm. They are one of the best systems for agents, because they help them build software more autonomously. A software factory is the harness around your coding agents. It gives them the tools, the environment, and the guidance to handle entire bodies of work. They can split the work up, plan it, build it, and review it, while only bringing the most important things to your attention. Not many companies have this right now, but a lot are building it internally, and I think next year we will see a big increase in adoption. Even Satya Nadella said Microsoft is working on building the software factory to build the product. That matters, because builders are no longer just writing code directly. Our main job is to build and improve the system around the agents so they can work well on the code base.</p>
+<h2>Part 1 Translate (Source: Part-03)</h2>
+<table>
+<thead>
+<tr>
+<th>Japanese</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ソフトウェア工場は、あなたのコーディングエージェントの周りのハーネスです。</td>
+<td>A software factory is the harness around your coding agents.</td>
+</tr>
+<tr>
+<td>それは彼らに、ひとまとまりの仕事全体を扱うためのツール、環境、そしてガイダンスを与えます。</td>
+<td>It gives them the tools, the environment, and the guidance to handle entire bodies of work.</td>
+</tr>
+<tr>
+<td>私たちの主な仕事は、エージェントの周りのシステムを作って改善することです。そうすれば彼らはコードベース上でうまく働けます。</td>
+<td>Our main job is to build and improve the system around the agents so they can work well on the code base.</td>
+</tr>
+</tbody>
+</table></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>
