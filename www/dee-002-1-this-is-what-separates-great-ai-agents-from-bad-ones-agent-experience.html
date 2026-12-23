@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DEE-002-1 THIS Is What Separates Great AI Agents From Bad Ones Agent Experience</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>DEE-002-1 THIS Is What Separates Great AI Agents From Bad Ones Agent Experience</h1>
+<!-- dee-cross-link -->
+<p id="p-1"><a href="dee-002-2-this-is-what-separates-great-ai-agents-from-bad-ones-agent-experience.html">→ DEE-002-2 THIS Is What Separates Great AI Agents From Bad Ones Agent Experience</a></p>
+<h2>Part-01</h2>
+<p id="p-2">If you're building any kinds of AI agents that are going to real users, you need agent evals.</p>
+<p id="p-3">It's literally just the only way to tell if your agent is truly working in production, especially because as you're testing it yourself, you can really only make best assumptions as to how users are actually going to interact with your agent.</p>
+<p id="p-4">But unfortunately, most evals are not good enough.</p>
+<p id="p-5">What I've seen most companies do over the past few years is they'll set up their eval platform like Langfuse to monitor and evaluate each individual response from the agent.</p>
+<p id="p-6">Did it make the right tool calls?</p>
+<p id="p-7">Did it give the response in a good format?</p>
+<p id="p-8">That kind of thing.</p>
+<p id="p-9">The problem with that, though, is oftentimes those evals will pass, but if you zoom out to the larger conversation, the user simply failed to get what they came for.</p>
+<p id="p-10">And so if that's the case, it doesn't really matter how good each individual turn is, you still have a big problem with your agent.</p>
+<p id="p-11">And I've seen this time and time again for my own agents that I've shipped to production.</p>
+<p id="p-12">A lot of times my local testing seems to hold up with the individual agent interactions, but the larger conversation, the agent experience as it's called,</p>
+<h2>Part-02</h2>
+<p id="p-13">The agent experience, as it's called, is actually quite poor.</p>
+<p id="p-14">And so in this video, I'll help you understand what the larger agent experience really is, and why traditional evals often aren't enough.</p>
+<p id="p-15">And then I'll show you how we can use an agent like Claude Code with a skill that I built for you to carry out this larger agent experience evaluation.</p>
+<p id="p-16">This is so important.</p>
+<p id="p-17">Even if you just start with a smaller scale, you sample some conversations with your production agent weekly, you are going to immediately start to pick out potential improvements for your agent.</p>
+<p id="p-18">And so basically here, I'm going to help you set up all of this completely from scratch.</p>
+<p id="p-19">And at the end of the video, if you really want to see how to scale this, I'll show you a platform called Conviva.</p>
+<p id="p-20">I've actually partnered up with them because they're solving this exact problem for companies that are evaluating tens of thousands of conversations every single week.</p>
+<p id="p-21">So most of this video is helping you roll your own.</p>
+<p id="p-22">But also, it doesn't make sense when you really need to scale to have your own solution.</p>
+<p id="p-23">And so that's why I'll show you a platform and we'll pick out a lot of important lessons from how they run things so you can see what it takes to really scale.</p>
+<h2>Part-03</h2>
+<p id="p-24">So you can see what it takes to really scale.</p>
+<p id="p-25">And to show you everything today, I've built an example agent.</p>
+<p id="p-26">And so it's a customer support agent for a made-up outdoor gear store.</p>
+<p id="p-27">And so it's able to search the catalog, add things to your cart for you, help you track your orders, that kind of thing.</p>
+<p id="p-28">And so this isn't something I've shipped to production for real, but the architecture and behavior is modeled very closely after things I have actually shipped.</p>
+<p id="p-29">I just wanted to keep things simple and not show real customer data in this video.</p>
+<p id="p-30">And for my agent eval platform, I'm using LangFuse, which generally is my go-to to trace every single conversation with my agent in production.</p>
+<p id="p-31">And then within LangFuse here, we have 300 simulated conversations.</p>
+<p id="p-32">And so I basically use ClaudeCode to act as a customer 300 times, talking to the customer support agent and interacting with the store directly.</p>
+<p id="p-33">And so within this here, I'm tracking every operation they do both within the store and the entire conversation with the agent.</p>
+<p id="p-34">And for every single customer here, I instructed Claude to have a lot of variety.</p>
+<p id="p-35">So sometimes we're looking for a certain kind of item that may or may not.</p>
+<h2>Part-04</h2>
+<p id="p-36">Looking for a certain kind of item that may or may not be in stock.</p>
+<p id="p-37">Other times, you know exactly what we want and we're trying to purchase it, that kind of thing.</p>
+<p id="p-38">All these conversations are being traced in LangFuse so I can go and look at the individual tool calls and responses, and I also have LLM as a judge set up, so I have that more traditional eval that is being applied to every single agent turn.</p>
+<p id="p-39">So that's the bird's-eye view of the setup, and this version of the agent is unrefined on purpose because I want to see a lot of these problems surface.</p>
+<p id="p-40">And so out of the 300 conversations, there were 63 conversations in LangFuse where the LLM as a judge scored at least a 0.8 on every single turn.</p>
+<p id="p-41">And so basically you would think that's a conversation where the customer got what they wanted because each individual response was good.</p>
+<p id="p-42">But if we drill down into the data even more, there's actually only 8 out of the 63 conversations where the customer ended up getting what they wanted.</p>
+<p id="p-43">And here, getting what they wanted basically means that the agent helped them purchase the product they were looking for before the chat ended.</p>
+<p id="p-44">For all the other conversations in this bucket, the customer…</p>
+<h2>Part-05</h2>
+<p id="p-45">Conversations in this bucket, the customer ended up having to go through the store to purchase the item manually, and so Claude code simulating the user actually went and did that when it wasn't able to get the help it needed from the agent.</p>
+<p id="p-46">I mean, this is pretty bad, and that's not it.</p>
+<p id="p-47">There's a couple of other examples here.</p>
+<p id="p-48">One thing that I had a lot of customers try to do in these simulated conversations is have the agent help them with an order that's not showing up.</p>
+<p id="p-49">But here, the agent literally doesn't have the tools to help the customer, like a tool to escalate to a human.</p>
+<p id="p-50">And so in this case, the customer had to keep repeating themselves.</p>
+<p id="p-51">They never got what they wanted, but the LLM as a judge still scored 0.8 or higher on every single response in these conversations.</p>
+<p id="p-52">And there was even one time where the agent completely hallucinated a made-up order number.</p>
+<p id="p-53">The customer literally had to correct it, but then the LLM as a judge still scored that response perfect for accuracy.</p>
+<p id="p-54">Crazy.</p>
+<p id="p-55">But also in this example, it kind of makes sense when you think about it, why the LLM as a judge scored it well.</p>
+<p id="p-56">Because if we're not looking at the larger experience, the larger conversation, we don't really know that</p>
+<h2>Part-06</h2>
+<p id="p-57">conversation, we don't really know that what comes next is the customer had to correct and that it was a hallucinated order number.</p>
+<p id="p-58">If we were looking at just that response, and we're not, you know, checking the database as well to see if the order number is real, it seems like the agent was doing exactly what it was supposed to do.</p>
+<p id="p-59">And it's also pretty unrealistic to expect your Judge LLM to fact check every single little thing that the main agent is giving.</p>
+<p id="p-60">And so that's why it's powerful to lean on these signals from the user in the conversation.</p>
+<p id="p-61">If they get frustrated, if they have to repeat themselves, if they have to correct something from the agent, all of these things are big indicators that we have a larger failure within the experience of our agent.</p>
+<p id="p-62">And Anthropic talks about this a lot in their guide for agent evals.</p>
+<p id="p-63">They say for conversational agents, the quality of the interaction itself is a big part of what we're evaluating.</p>
+<p id="p-64">And what's really fascinating here is when we're looking at the quality of the interaction, we're kind of flipping traditional evals on their head because usually with LLM as a judge, or whatever, being really focused on an individual agent turn, we are so f-</p>
+<h2>Part-07</h2>
+<p id="p-65">Individual agent turn, we are so focused on the agent, its tool calls, its response, and if it's in the right format, that kind of thing.</p>
+<p id="p-66">But when we're looking at the larger agent experience, we're a lot more focused on what the customer did because we're looking for those signals.</p>
+<p id="p-67">Like if they had to repeat themselves or correct the agent, those are the larger indicators that even if the agent's individual responses are good, it's still not good enough.</p>
+<p id="p-68">Now, in both cases, the underlying trace that we have in the eval platform like LangFuse is still the core data that we go to look at to see what do we need to change in our agent itself, like the system prompt.</p>
+<p id="p-69">But when we focus on the customer, we're seeing what did the customer do?</p>
+<p id="p-70">Are there any big problems there?</p>
+<p id="p-71">And if we identify something there, then we go and look into the trace.</p>
+<p id="p-72">Now, the question you might have at this point is, Cole, this all looks great, but how are we going to do this?</p>
+<p id="p-73">Because there's no way that I'm going to look into LangFuse myself manually to identify all the conversations where users don't get what they want.</p>
+<p id="p-74">Of course, we are going to use an agent to help us do this, at least with an initial level of scale.</p>
+<h2>Part-08</h2>
+<p id="p-75">At least with an initial level of scale.</p>
+<p id="p-76">So it's going to look through the conversations, dig into LangFuse for us, and help us identify when the users aren't getting what they want.</p>
+<p id="p-77">And I've packaged everything here into a skill that I'll show you right now, and of course, I will link to in the description.</p>
+<p id="p-78">And you can use this skill with any agent, like your second brain or a coding agent like ClaudeCode or Codex.</p>
+<p id="p-79">I'm using ClaudeCode myself, but it really doesn't matter.</p>
+<p id="p-80">Just, we're giving the skill to some agent to dig into our LangFuse environment or wherever you do your evals to find these problematic conversations.</p>
+<p id="p-81">Now the skill that I have linked in the description is a bit different than what I'm using for my customer support demo here.</p>
+<p id="p-82">It's a more general starting point because obviously, exactly how you're evaling the agent experience is going to be different depending on your agent and the eval platform that you're using.</p>
+<p id="p-83">And so basically the first time you have your agent use this skill, it's going to dig into your code base and your environment and help you basically customize the skill for your agent and maybe ask you some clarifying questions if needed.</p>
+<p id="p-84">So go through that process.</p>
+<h2>Part-09</h2>
+<p id="p-85">fine questions if needed.</p>
+<p id="p-86">So go through that process the first time, and then from that point on, it's going to have very custom evals to your setup.</p>
+<p id="p-87">And so every single time you run the skill, you're going to give it some kind of parameter, like I want you to look at 10 sample conversations, or everything in the last week, and it knows dynamically based on that to pull those sessions from LangFuze.</p>
+<p id="p-88">And then it's going to go through and label all of them, basically applying categories.</p>
+<p id="p-89">Like for my customer support agent, the category could be, this is a order that we're looking into, or this is a product that we want to buy.</p>
+<p id="p-90">Because a lot of times for your agent, it's going to struggle with very specific types of conversations.</p>
+<p id="p-91">So we're going to label that, figure that out, and then it's going to score every single conversation.</p>
+<p id="p-92">And for every score, it can fall within one of four buckets.</p>
+<p id="p-93">It's either going to be a confirmed success, the user got exactly what they're looking for, it's success with a grind, like they got what they wanted, but they had to clarify something or repeat themselves, it's a straight up failure, they ended the conversation not getting what they wanted, and then I just ask...</p>
+<h2>Part-10</h2>
+<p id="p-94">Not getting what they wanted.</p>
+<p id="p-95">And then I just have a fourth bucket other, just in case there's anything miscellaneous where, for example, the evaling agent can't quite figure out if the user got what they needed.</p>
+<p id="p-96">All right, so let me show you what it actually looks like to run this skill.</p>
+<p id="p-97">So I opened up a brand new coding agent session here in Claude code, and again, you can really use any agent that you want.</p>
+<p id="p-98">And I told it to run the agent experience report.</p>
+<p id="p-99">That's what triggers this skill here, on a random sample of 10 conversations from my recent history.</p>
+<p id="p-100">And so you can have it look at an entire week, just a random sample.</p>
+<p id="p-101">I'm doing something really small here for the sake of demonstration.</p>
+<p id="p-102">And so it loads this skill, and then it's going to query LangFuse with scripts that it built to go with the skill to pull 10 random conversations.</p>
+<p id="p-103">And I gave it a seed just so that I can have this reproducible if I wanted to run the same 10 conversations again.</p>
+<p id="p-104">And take a look at this.</p>
+<p id="p-105">Here's the headline.</p>
+<p id="p-106">Generally, it'll give you some kind of headline towards the top after it does its analysis.</p>
+<p id="p-107">The mean score was 0.85 out of all the turns of the 10 conversations that it pulled.</p>
+<h2>Part-11</h2>
+<p id="p-108">of the 10 conversations that it pulled, 81% of the turns scored 0.8 or higher.</p>
+<p id="p-109">But here is the kicker.</p>
+<p id="p-110">When we look at the actual agent experience, only 3 out of 10 of the conversations confirm success, as in the customer got what they wanted very smoothly.</p>
+<p id="p-111">2 out of 10 were success with a grind, 4 out of 10 were complete failures, and then 1 was out of scope, where we don't necessarily know if they reached their goal or it was a very different kind of conversation.</p>
+<p id="p-112">Now, keep in mind that it's your agent, like my Claude code here, that's deciding the bucket for each conversation.</p>
+<p id="p-113">There's a chance, especially as you start using this skill and customizing it to your application, that you would disagree with its analysis once in a while.</p>
+<p id="p-114">Like maybe it puts a lot of things in the confirm success bucket when you think, oh, you know, it's actually a bit too much of a grind.</p>
+<p id="p-115">I'd put it in the second bucket.</p>
+<p id="p-116">So feel free to tweak the prompting in the skill as you work on customizing it, but at a high level, I find that using an agent to evaluate the experiences of the conversation, it's a very accurate thing.</p>
+<p id="p-117">Like...</p>
+<h2>Part-12</h2>
+<p id="p-118">Conversation, it's a very accurate thing.</p>
+<p id="p-119">Like, even right away, I don't disagree with the agent too often.</p>
+<p id="p-120">And going back to the output of the skill here, not only does it give us the headline, but it identifies patterns for us.</p>
+<p id="p-121">What is actually failing that leads to the bad customer or user experience?</p>
+<p id="p-122">And this is what's really helpful to then get into the traces and figure out how we can make our agent better with the tools, the system prompts, whatever it might suggest here.</p>
+<p id="p-123">And so, for example, our pattern here is the same each time.</p>
+<p id="p-124">The agent says nothing fits the budget, but then the customer is able to find something that does on the site.</p>
+<p id="p-125">And so these are probably mostly going to be the failed conversations, where they end not having the agent add the thing to their cart or purchase it for them, but then after talking to the agent, they go and they actually find it, like right here.</p>
+<p id="p-126">The agent said there's no women's rain jacket that was under $130, but then the site filter showed that there is a $99 drizzle daily, and that's probably what people ended up purchasing after talking to the agent.</p>
+<p id="p-127">And so there's some kind of issue with the tool that</p>
+<h2>Part-13</h2>
+<p id="p-128">There's some kind of issue with the tool the agent has, or it's not instructed to give the right parameters.</p>
+<p id="p-129">Something's not clicking there.</p>
+<p id="p-130">And so the agent is straight up failing because we know the jacket exists.</p>
+<p id="p-131">And looking at the output from the analysis agent here, it does find the root cause.</p>
+<p id="p-132">We immediately know what we can fix in the agent.</p>
+<p id="p-133">We can make that fix, test it locally, push it, and we're going to repeat this process of just watching things in production.</p>
+<p id="p-134">So in this case in particular, one of the agent's tools is broken.</p>
+<p id="p-135">It returns at most five results, and it never takes a price argument.</p>
+<p id="p-136">So a query like insulated jacket women's budget comes back full of items over $150, so the agent basically just treats those things as the whole catalog.</p>
+<p id="p-137">So if we added a price argument, it's going to finally get an accurate read and give the right answer to the customer.</p>
+<p id="p-138">And if, for whatever reason, our agent using the agent experience skill doesn't identify the root cause immediately like it did here, and we have to dig in more, that's where we're going to go into our eval platform like Langfuse.</p>
+<p id="p-139">And even in this exact same conversation, we can have our agent help us query Langfuse to pull the</p>
+<h2>Part-14</h2>
+<p id="p-140">query LangFuse to pull the traces for these problematic conversations.</p>
+<p id="p-141">So like I said earlier, even when we are evaling entire conversations, we still care about having the underlying traces and all of the individual agent turns because that's the data we're really gonna drill down into once we've identified these bad conversations.</p>
+<p id="p-142">And so no matter what the problem is, I can simply go to my agent, like Claude code, and say, hey, I need you to look in LangFuse.</p>
+<p id="p-143">We've got a problem here.</p>
+<p id="p-144">There are a lot of these queries the agent is making where it's not finding all the items in the catalog.</p>
+<p id="p-145">So I want you to dig into every tool call, every response to see what's wrong with the instructions, the parameters, whatever it is.</p>
+<p id="p-146">And so it'll come back with some potential solutions and you know, like what the core problem is, and we can pick one of those, make that change locally, test it locally, and then push it to production.</p>
+<p id="p-147">And then of course, once you have your change in production for a while, you need to evaluate if your fix was worth it.</p>
+<p id="p-148">Did you solve the underlying user experience issue?</p>
+<p id="p-149">And again, we can use our agent to do this kind of evaling.</p>
+<p id="p-150">So this is another thing that goes with the agent experience skill.</p>
+<h2>Part-15</h2>
+<p id="p-151">That goes with the Agent Experience skill, where it can also compare two sets of conversations, where one set, version 2, is after we made the fix, and version 1 is before.</p>
+<p id="p-152">And so I said I shipped to V2 yesterday with the price filter addition to the tool, and so now I want you to compare V1 and V2.</p>
+<p id="p-153">So it's going to run on every conversation from the last week with both versions.</p>
+<p id="p-154">And so following the Agent Experience skill, it's going to pull all the traces from LangFuse, do the labeling, the grouping, and the counting of all the statistics here, and then it's going to give us the data comparing the two versions below.</p>
+<p id="p-155">And there is a lot of information here because there's also quite a few fixes that I worked on, not just the price filtering.</p>
+<p id="p-156">And so for the price filtering, like asking about budget, the success conversation rate went from 25% to 32.</p>
+<p id="p-157">So okay, 7% increase.</p>
+<p id="p-158">We made some progress here.</p>
+<p id="p-159">But there were some other issues around asking about things that are in stock in our size, and this is where we had some massive improvements because we made some other changes as well.</p>
+<h2>Part-16</h2>
+<p id="p-160">improvements, because we made some other changes as well.</p>
+<p id="p-161">The initial version 1, we only had an 18% conversation success rate around these kinds of questions, but now with version 2, 73%. An insane increase here.</p>
+<p id="p-162">And it even tells us budget is still failing because the new filters are applied in the wrong order.</p>
+<p id="p-163">And so I wanted to show you an example here of we tried to make a change and it helped a little bit, but not enough.</p>
+<p id="p-164">And so this is definitely an iterative process.</p>
+<p id="p-165">You got to be patient here, just continuing to work with your agent to make fixes, test locally, ship to production, eval again, and just go through that process in a loop, making your agent more and more reliable over time.</p>
+<p id="p-166">And the craziest thing out of all of this here is that between the two versions, the average agent turns score was 0.85.</p>
+<p id="p-167">So it seems no matter what, the agent was doing pretty well per turn, but obviously there's a big difference in the overall user experience between the two versions.</p>
+<p id="p-168">This just goes to show that it is not enough to evaluate your agents only per...</p>
+<h2>Part-17</h2>
+<p id="p-169">to evaluate your agents only per turn.</p>
+<p id="p-170">If we really want to make the user experience better over time, we got to be looking at the entire conversation.</p>
+<p id="p-171">And yeah, even with these changes for version 2, the success rate still isn't that great.</p>
+<p id="p-172">So there's a lot to iterate on.</p>
+<p id="p-173">Like I said, this is just an agent that I purposely made not very great just for the sake of demonstration, but we can get there as we iterate.</p>
+<p id="p-174">Cool, so at this point, we've covered the skill pretty thoroughly and how you can use it for yourself.</p>
+<p id="p-175">And again, I'll have a link to it in the description.</p>
+<p id="p-176">But now, as promised, I wanna talk about when this stops working.</p>
+<p id="p-177">Because using your agent, like your second brain or Claude code, to analyze all these conversations, that's going to work pretty well for even hundreds of conversations.</p>
+<p id="p-178">But what happens when you really start to scale and you have thousands, tens of thousands, even hundreds of thousands of conversations weekly that you need to analyze?</p>
+<p id="p-179">At this point, you have the skill, that's a good starting point, but it's not really going to work to that degree because it's gonna be way too much time and tokens to have a single agent looking at all of that.</p>
+<p id="p-180">And if you truly reach</p>
+<h2>Part-18</h2>
+<p id="p-181">at all of that.</p>
+<p id="p-182">And if you'd truly reach massive scale with tens of thousands of conversations, it's not going to cut it anymore to just have an agent with a skill.</p>
+<p id="p-183">That process is not going to be viable, so you're going to be forced to do sampling.</p>
+<p id="p-184">And sampling is very dangerous, because if we're looking at a much smaller subset of all of our conversations, we can miss some pretty big things.</p>
+<p id="p-185">Even with my testing and the 300 conversations I had earlier, when I did random sampling of 10 conversations two different times, the agent actually focused on two very different problems with the agent experience.</p>
+<p id="p-186">One was all about the price, like we talked about earlier, and the other was all about issues with it finding what is in stock and what isn't. And so that obviously is a problem.</p>
+<p id="p-187">If we look at everything together, then we'll find both.</p>
+<p id="p-188">Otherwise, we're only going to identify one of those big problems with our agent.</p>
+<p id="p-189">And so how do we really scale this?</p>
+<p id="p-190">This is the question that I've been answering by looking into how Conveiva does it.</p>
+<p id="p-191">So I want to show you how their platform works and big lessons we can take from it.</p>
+<p id="p-192">Now, Conveiva has been measuring what people's</p>
+<h2>Part-19</h2>
+<p id="p-193">Now ConViva has been measuring what people's experience is like for a long time.</p>
+<p id="p-194">Their software runs right within streaming apps, and it tracks the playback for every viewer, like how long it takes to start a video, and whether it's buffering.</p>
+<p id="p-195">So during something like the Super Bowl, they can see immediately when viewers are having a bad time, and they've done this for 20 Super Bowls and 10 Olympic Games.</p>
+<p id="p-196">They don't do the streaming, but they measure it.</p>
+<p id="p-197">And now they're doing the same thing with AI agents, with agent experience insights.</p>
+<p id="p-198">And so applying everything they used to do for video playback to agents, evaluating every conversation.</p>
+<p id="p-199">And there are a lot of genius lessons we can learn from how they do this.</p>
+<p id="p-200">So for this ConViva demo, it's with a retail shopping assistant, which is very similar to the one that I've been using throughout this video.</p>
+<p id="p-201">So take a look at this here.</p>
+<p id="p-202">This is the first big lesson.</p>
+<p id="p-203">It starts by identifying what each customer was trying to do so it can group things together, just like my skill does with the labeling.</p>
+<p id="p-204">Like, is this someone trying to add something to their cart?</p>
+<p id="p-205">Is this someone trying to find a product?</p>
+<p id="p-206">That kind of thing.</p>
+<p id="p-207">And it's measuring every single conversation, not just sampling.</p>
+<h2>Part-20</h2>
+<p id="p-208">not just sampling, because we already talked about why sampling is a bad idea.</p>
+<p id="p-209">And the second lesson is all about how they keep this affordable, because like I said, if you're not careful about how you scale, and you are just analyzing every conversation raw with an LLM, then it's going to take a lot of time and a lot of tokens.</p>
+<p id="p-210">Instead of the model grading every single reply, it's just going to simply note a couple of key things for each turn, like whether the customer had to repeat themselves or correct the agent in some way.</p>
+<p id="p-211">And so it just has to do that once.</p>
+<p id="p-212">And now for all of our evals going forward, we just count those things up.</p>
+<p id="p-213">Like maybe we say that it's success with a grind if they get what they want in the end, but they had to correct the agent twice, or they had to repeat themselves three times.</p>
+<p id="p-214">They give a really good football analogy here.</p>
+<p id="p-215">If you ask three different people to grade a quarterback, you're going to get three very different grades, at least most likely.</p>
+<p id="p-216">But what a stats crew does is they just write down what happened play-by-play.</p>
+<p id="p-217">And so now every stat after that is just counting those things up.</p>
+<p id="p-218">This is a lot different than how my skill works, because my skill has the agent reread each conversation each time.</p>
+<h2>Part-21</h2>
+<p id="p-219">each conversation each time, because that's the simple way to do things when you don't have to scale.</p>
+<p id="p-220">If you want to work like Conveva does, you definitely need some infrastructure.</p>
+<p id="p-221">And the third lesson is to break the conversations into groups, like what department they're shopping in.</p>
+<p id="p-222">Because in their demo, the agent looks healthy overall and it passes every eval, but it's failing on one very specific group of shoppers.</p>
+<p id="p-223">And so they have Nexa, which is their AI analyst, and it's going through all those slices for you.</p>
+<p id="p-224">And it comes back with what happened, who it's affecting, and an example conversation.</p>
+<p id="p-225">And the example it found is a customer looking for a rain jacket under $150 in a medium.</p>
+<p id="p-226">And the cause was a search tool problem, just like mine that I showed you earlier.</p>
+<p id="p-227">So the jacket counted as a match if any version of it was a medium, and any version was under $150, even though the medium itself was $189.</p>
+<p id="p-228">And of course, Conveva uses their own platform right on Nexa, their AI analyst, so they can eval it and improve it over time.</p>
+<p id="p-229">Kind of like my example I showed you earlier, when they first released Nexa, every single agent...</p>
+<h2>Part-22</h2>
+<p id="p-230">To release Mexa, every single agent turn was graded really highly, but it turns out that customers had to keep repeating themselves over and over again.</p>
+<p id="p-231">And so the issue ended up being something very specific that Conveyiva was able to help them identify with the grouping and analyzing every conversation.</p>
+<p id="p-232">It turns out that when someone asked about one country, the service behind Mexa ignored that filter and sent back the totals for everyone, which is kind of like my price filter bug.</p>
+<p id="p-233">And just like I showed you earlier, once they found the problem, they connected Claude code with MCP to find the cause.</p>
+<p id="p-234">And then they made the fix.</p>
+<p id="p-235">And within the first week, the number of repeat questions dropped by 41%. And so those are just some really good examples for how we truly scale evaluating the agent experience.</p>
+<p id="p-236">But I hope you found this entire video useful, understanding why we care about doing this in the first place and how you can get started with the skill, which I would highly encourage you to just try out today on any project where you have an agent shipped in production.</p>
+<p id="p-237">Of course, I am assuming you have some kind of eval platform like Langfuse, so definitely start with that.</p>
+<p id="p-238">If you have agents running in production and you don't...</p>
+<h2>Part-23</h2>
+<p id="p-239">Have agents running in production and you don't have that, that is the first requirement.</p>
+<p id="p-240">And so that's everything that I got for you today.</p>
+<p id="p-241">And thanks again to Conviva for working with me on this.</p>
+<p id="p-242">And I will link to their agent experience insights in the description if you want to check it out.</p>
+<p id="p-243">And in a video coming soon on my channel, I'll really get into their platform.</p>
+<p id="p-244">And so if you appreciate this video and you're looking forward to more things on building production agents and agent evals, I'd really appreciate a like and a subscribe.</p>
+<p id="p-245">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>
