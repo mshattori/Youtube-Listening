@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DEE-003-1 Your AI Prompts Should Feel A Little Delusional Apparently</title>
+    <link rel="stylesheet" href="uikit-3.21.12/css/uikit.min.css" />
+    <link rel="stylesheet" href="highlight.css" />
+    <script src="uikit-3.21.12/js/uikit.min.js"></script>
+    <script src="uikit-3.21.12/js/uikit-icons.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1.12.min.js"></script>
+    <script src="footer.js"></script>
+</head>
+<body>
+    <div class="content"><h1>DEE-003-1 Your AI Prompts Should Feel A Little Delusional Apparently</h1>
+<!-- dee-cross-link -->
+<p id="p-1"><a href="dee-003-2-your-ai-prompts-should-feel-a-little-delusional-apparently.html">→ DEE-003-2 Your AI Prompts Should Feel A Little Delusional Apparently</a></p>
+<h2>Part-01</h2>
+<p id="p-2">So there's this tweet from Lauren Tan that went viral a couple of days ago.</p>
+<p id="p-3">She said, your prompts should feel a little delusional.</p>
+<p id="p-4">And she gave some crazy examples like, make this a hundred times faster.</p>
+<p id="p-5">Delete half the codebase without breaking anything.</p>
+<p id="p-6">Turn every bug we've ever fixed into a property test.</p>
+<p id="p-7">And these things at face value, they sound insane.</p>
+<p id="p-8">Like large language models already seem like they're delusional sometimes, so we're really going to encourage it?</p>
+<p id="p-9">Like, come on.</p>
+<p id="p-10">But Lauren Tan, she's a respected developer on the Grok team at SpaceX.</p>
+<p id="p-11">And I've seen a lot of people recently share this kind of sentiment and idea, where sometimes the most productive way to work with coding agents is just give it the right tools and let it go crazy.</p>
+<p id="p-12">And oftentimes you're impressed with how good of a job it does, even without a lot of instruction.</p>
+<p id="p-13">But at the same time, this kind of blanket statement is pretty dangerous, because a delusional prompt by itself is a recipe for slop, even if you have a really good harness.</p>
+<p id="p-14">It's like the running joke.</p>
+<p id="p-15">The new Claude model totally refactored my entire codebase and cleaned up all the spaghetti.</p>
+<p id="p-16">None of it worked, but boy, was it beautiful.</p>
+<p id="p-17">Right, like that's the kind of thing that...</p>
+<h2>Part-02</h2>
+<p id="p-18">Beautiful, right?</p>
+<p id="p-19">Like, that's the kind of thing that can happen with the delusional prompt.</p>
+<p id="p-20">And I say this to be clear, that I'm not telling you to just go run these crazy prompts willy-nilly, but there is definitely a place for this kind of thing, especially with how good large language models are getting.</p>
+<p id="p-21">And so I want to cover that with you in this video.</p>
+<p id="p-22">When should we be delusional?</p>
+<p id="p-23">When do we have to be a lot more careful?</p>
+<p id="p-24">How can we make this kind of thing more reliable with skills and something like a software factory?</p>
+<p id="p-25">Now, I'm going to be honest.</p>
+<p id="p-26">When I first read Lauren's tweet, I dismissed it right away.</p>
+<p id="p-27">It honestly kind of felt like ragebait to me.</p>
+<p id="p-28">But then I thought about it more, and I could really see how it applies to what other people have been saying.</p>
+<p id="p-29">Like, for example, Boris Cherny, the creator of Cloud Code, and Simon Willison, who gave a keynote at the AI Engineer Summit recently, they both have been focusing a lot on the idea of giving a coding agent a larger goal, giving it the right tools, which we're going to talk about a lot here, and then just watching it cook.</p>
+<p id="p-30">And this makes sense because now, as engineers, our responsibility is to set our coding agents up for success with the harness and tools that we give it.</p>
+<p id="p-31">And then we let the agents figure out all the smaller details.</p>
+<h2>Part-03</h2>
+<p id="p-32">Then we let the agents figure out all the smaller details, iterate themselves, and work through these larger problems.</p>
+<p id="p-33">When appropriate, we can give a delusional prompt so that it can cook for a very, very long time.</p>
+<p id="p-34">And of course, in a little bit, we'll talk about what things we can let go for a very long time versus other things we really shouldn't. But the main idea I want you to grasp right now is that the delusional prompt is really just the goal.</p>
+<p id="p-35">There is still a lot of effort under the hood to give the agent the right tools, for example, giving it the tools to score itself accurately.</p>
+<p id="p-36">And as you probably guessed, people have already been creating skills and open sourcing them to help you set up these tools and run these kinds of prompts.</p>
+<p id="p-37">And I'll show you one.</p>
+<p id="p-38">But first, I want to give you the craziest example that I've seen of a delusional prompt that actually worked at scale.</p>
+<p id="p-39">There was an engineer at AWS that wanted to build an AWS emulator, which if you're not familiar, AWS is a massive cloud service with a ton of very complicated services.</p>
+<p id="p-40">So the prompt could not be more delusional.</p>
+<p id="p-41">And so the engineer started by using Curio to build SQS, just one of the services.</p>
+<h2>Part-04</h2>
+<p id="p-42">to build SQS, just one of the services there.</p>
+<p id="p-43">And it did a pretty good job, and so then he wanted to emulate the rest of AWS, literally building out everything over a weekend.</p>
+<p id="p-44">The interesting thing is, when he started, he had Kiro running for four nights, supervising the entire thing.</p>
+<p id="p-45">And it didn't really do a good job.</p>
+<p id="p-46">Now you might think, duh, this is too big of a task, but he realized the problem was really just had no way to check its own work.</p>
+<p id="p-47">And so once it was given the spec from the real AWS environment and its own test environment, it rebuilt everything successfully in just a couple of hours.</p>
+<p id="p-48">Totally bonkers, and it shows the importance of giving your agent the right tools to set it up for success.</p>
+<p id="p-49">It went from not doing a good job, really, at all, to having a good enough working version where his team literally started using it the next Monday to start testing their work.</p>
+<p id="p-50">Here, the delusional prompt worked because of two things.</p>
+<p id="p-51">The agent was given a testing environment so it could confirm its changes accurately and efficiently, and it had the perfect score.</p>
+<p id="p-52">It always knew if its changes were correct or if what it built was correct.</p>
+<h2>Part-05</h2>
+<p id="p-53">Correct, or if what it built was correct because it could always compare against the official AWS API spec.</p>
+<p id="p-54">So obviously what the AWS engineer was able to build is super cool.</p>
+<p id="p-55">What you can potentially build with delusional prompts is very cool, but I have to give you a word of warning here before we cover what we can use these kinds of prompts for, because the AWS engineer said that the emulator, it had a lot of gaps in it and there's a lot of weird and wrong decisions that it made that lasted for a very long time because the process was so autonomous.</p>
+<p id="p-56">And if the agent doesn't have a good way to score itself, it gets really bad.</p>
+<p id="p-57">Even with the right tools, it's not magic.</p>
+<p id="p-58">There's a study that was done back in September where coding agents were given the most normal request ever.</p>
+<p id="p-59">Review every single file in a code base and report any issues.</p>
+<p id="p-60">But in about two-thirds of the runs, the coding agents didn't even read every single file.</p>
+<p id="p-61">So the prompt is delusional because for a larger code base, that's a lot of files to read, but you would hope that the agent would at least follow that even if it takes a lot of tokens.</p>
+<p id="p-62">But to make matters...</p>
+<h2>Part-06</h2>
+<p id="p-63">It's a lot of tokens, but to make matters worse, in about 80% of those bad runs, it either told the user that it reviewed everything or it completely failed to mention what it skipped.</p>
+<p id="p-64">And those runs missed the planted bugs almost twice as often as the runs that really read every single file.</p>
+<p id="p-65">And the crazy thing is there was even one session with Claude code where it said it reviewed all 240 files in a code base, but it literally only read one file.</p>
+<p id="p-66">That's the problem with these kinds of make it better or make it faster goals.</p>
+<p id="p-67">Delusional prompts without a very clear score for the agent is not going to set you up for success.</p>
+<p id="p-68">You're just going to get to your slop faster.</p>
+<p id="p-69">The sponsor of today's video is Macpaw and Nay, the AI assistant that they built for your Mac.</p>
+<p id="p-70">Once you're done with a piece of content like a YouTube video, you still have to promote it.</p>
+<p id="p-71">Typically for me, that means sending my script into a chatbot to help me with the thumbnail, description, rewriting for another platform like X, and then rewriting another time for LinkedIn, and then messaging my editor with the plan.</p>
+<p id="p-72">So now I stay in TextEdit, use an A1 on the finished script, and ask</p>
+<h2>Part-07</h2>
+<p id="p-73">Use an AI on the finished script and ask for an X post and a LinkedIn post, and it drafts both and tells me that it hasn't posted anything.</p>
+<p id="p-74">And it even caught something I would have missed.</p>
+<p id="p-75">When I used my second brain to create the script initially, it said the link is in the description, but neither platform has a description.</p>
+<p id="p-76">So it put the link in a reply on X and the first comment on LinkedIn.</p>
+<p id="p-77">Then in the same chat, I ask it to save both of the posts as well as a short email to the editor with the plan in the project's video folder.</p>
+<p id="p-78">And it asks me before writing the file, I allow it, and then it's done.</p>
+<p id="p-79">Both posts and the email are sitting in one file ready for me, and an AI is right on my Mac, so the script never gets copied anywhere.</p>
+<p id="p-80">From a finished script to a posting plan my editor can run with, that is skip to done.</p>
+<p id="p-81">An AI is free to try and I'll have a link to it in the description.</p>
+<p id="p-82">Okay, so at this point, I totally acknowledge I've been giving mixed signals.</p>
+<p id="p-83">In some ways, I'm saying this is great.</p>
+<p id="p-84">In other ways, I'm saying you're gonna fall flat on your face.</p>
+<p id="p-85">So let me make this super concrete now.</p>
+<p id="p-86">When do delusional prompts work?</p>
+<p id="p-87">So first of all, before I give a coding agent a huge goal,</p>
+<h2>Part-08</h2>
+<p id="p-88">Of a coding agent a huge goal, I always ask myself two questions.</p>
+<p id="p-89">How clearly can something score the result, and how bad is it if the result is wrong?</p>
+<p id="p-90">And you can think of these two questions as creating four zones that I want to hone in on with you here.</p>
+<p id="p-91">It's all dependent on how clear is the score and how bad is the blast radius, and there's combinations here.</p>
+<p id="p-92">So when the score is clear and a wrong result is cheap, then you should go full delusional.</p>
+<p id="p-93">A clear score means that the agent is given a tool to check its work, and you can be confident that it's checking its work accurately.</p>
+<p id="p-94">And a wrong result being cheap means that you're just prototyping, something has a really small blast radius, like you're just overhauling documentation, for example.</p>
+<p id="p-95">In this case, you're not deploying new features straight to production that could ruin the experience for a ton of users.</p>
+<p id="p-96">That would obviously be a very expensive wrong result.</p>
+<p id="p-97">Now, a really good recent example from this quadrant is Anthropics Software Factory that they built to migrate their Messages API from Python to Rust.</p>
+<p id="p-98">What they did is they made it so that all production traffic is routed through both the Python...</p>
+<h2>Part-09</h2>
+<p id="p-99">Traffic is routed through both the Python and Rust versions of the API.</p>
+<p id="p-100">And this is genius because it gives a clear scorer and a small blast radius.</p>
+<p id="p-101">Think about it.</p>
+<p id="p-102">We have a clear scorer because then we can compare the output of the Rust API to the Python output on the exact same request, and we can do it thousands, maybe even millions of times because it's production traffic.</p>
+<p id="p-103">And then it limits the blast radius because users are only going to get the response from the Python version.</p>
+<p id="p-104">So we can test both.</p>
+<p id="p-105">We can compare both, but the user doesn't have to see anything from the Rust version, and so it doesn't matter if it makes a mistake.</p>
+<p id="p-106">And so Anthropic was able to use this factory to give the very delusional goal of migrate our entire messages API, even though it is a super critical part of their infrastructure and it is a huge effort to migrate the entire thing, but they did it.</p>
+<p id="p-107">Cool, so I wanted to focus a lot on the quadrant where we can be fully delusional, but let's go back and talk about the other three.</p>
+<p id="p-108">When the score is fuzzy, but it's cheap to be wrong, you should be delusional as a spike.</p>
+<p id="p-109">Like, for example, having the agent build three totally</p>
+<h2>Part-10</h2>
+<p id="p-110">Like, for example, having the agent build three totally different versions of a feature tonight so you can see what's possible, then you throw away the code and keep what you learned.</p>
+<p id="p-111">So for this quadrant, we're basically just throwing everything at the wall and seeing what sticks, because there's no blast radius, but at the same time, we have to try a lot of different things, because there's not really a way for the agent to eval itself accurately.</p>
+<p id="p-112">And when the score is clear, but being wrong is expensive, you can still go big, but only with a real harness around it and someone watching.</p>
+<p id="p-113">Like for example, with Anthropic software factory for their migration, if they didn't have that idea of sending traffic to both the Python and Rust versions, like for some reason they could only send it to the Rust version, then they would have to be a lot more careful, right?</p>
+<p id="p-114">The blast radius would be big.</p>
+<p id="p-115">It'd be very expensive to be wrong.</p>
+<p id="p-116">And then finally, when the score is fuzzy and being wrong is expensive, which is gonna happen to you a lot, like working on your data model or building brand new features into an application, you've got to stay humble and keep making those calls yourself.</p>
+<p id="p-117">You can't be delusional when something is high stakes like this, and there's not a clear way for your agent to evaluate.</p>
+<h2>Part-11</h2>
+<p id="p-118">this, and there's not a clear way for your agent to validate itself constantly.</p>
+<p id="p-119">So, those are all four quadrants, and hopefully, it's pretty easy for you to see where your application or problem falls.</p>
+<p id="p-120">Now, one thing you might not know is how clear of a score you could really build.</p>
+<p id="p-121">That's one of those things to work with your coding agent.</p>
+<p id="p-122">It's sort of like a prerequisite to build that application or solve that problem, is define the score.</p>
+<p id="p-123">And the more clear you can make the score, the more autonomous you can make the system that builds after.</p>
+<p id="p-124">Now, one of the big themes here is we want to set our coding agent up for success with the tools and harness we give it.</p>
+<p id="p-125">And the best example I have for this is my AI software factory.</p>
+<p id="p-126">It's the ultimate harness around the coding agent that allows me to be as delusional as possible, so to speak, giving my coding agent a lot of autonomy, just letting it cook.</p>
+<p id="p-127">I've covered my software factory a lot on my channel already, and I'll link to a video right here.</p>
+<p id="p-128">But really, it's the system that allows me to dump in a large goal, AKA a delusional prompt, and it helps me split it up into bite-sized pieces of work and then send all those tasks through the core build loop.</p>
+<h2>Part-12</h2>
+<p id="p-129">those tasks through the core build loop of planning, implementing, and validating.</p>
+<p id="p-130">And a big part of that validation there is helping me define and execute upon those scores so I can be a lot more confident in what the agent is producing.</p>
+<p id="p-131">And also the idea of human on the loop, not in the loop, is a big part of my factory.</p>
+<p id="p-132">Because for anything that's more fuzzy, a scorer can't really accurately determine if things are right, like a product or judgment call, it bubbles it up to me to approve or answer, and then that dictates what happens next in the factory.</p>
+<p id="p-133">It's not human in the loop, because I'm not micromanaging.</p>
+<p id="p-134">I'm not there in every single individual stage or session.</p>
+<p id="p-135">I'm only making the most important calls.</p>
+<p id="p-136">And that's super important because otherwise there would be no way to scale.</p>
+<p id="p-137">If we let the agent cook, but we're watching every step of the way, we're not really getting any productivity gains in the first place.</p>
+<p id="p-138">Now, of course, if you want to try a delusional prompt now, I am not going to expect you to set up my entire AI software factory, though of course I would encourage it.</p>
+<p id="p-139">But that is why I want to show you the /b delusional skill.</p>
+<p id="p-140">This is a super, super easy way for you to try this idea.</p>
+<h2>Part-13</h2>
+<p id="p-141">For you to try this idea of giving it the tools, giving it a score, and just letting it cook.</p>
+<p id="p-142">So this is a skill that Danny Mac open sourced in his skills repository just a few days ago.</p>
+<p id="p-143">And it is directly inspired by Lawrence Tan's tweet, so it's perfect for now.</p>
+<p id="p-144">So I'll link to this skill in the description.</p>
+<p id="p-145">Super easy to bring it into any codebase and use with any coding agent.</p>
+<p id="p-146">The way that it works is you do slash be delusional, and then you specify what you want it to do, like make this 100 times faster.</p>
+<p id="p-147">And if you don't specify anything, it'll just derive from your conversation what you want it to do.</p>
+<p id="p-148">And then the rest of this skill is really providing context to the coding agent to set it up for success, telling it what does it mean to be delusional successfully, because like we've already covered, there's a lot of ways where it can just lead to slop faster.</p>
+<p id="p-149">So for example, push the same axis by an order of magnitude, but don't add scope.</p>
+<p id="p-150">We have an extreme target, but we also have an ironclad invariant.</p>
+<p id="p-151">There's guardrails, things to score against, because without guardrails, it's vandalism.</p>
+<p id="p-152">With it, it's a forcing function.</p>
+<p id="p-153">I like the way...</p>
+<h2>Part-14</h2>
+<p id="p-154">It's a forcing function.</p>
+<p id="p-155">I like the way that he's worded a lot of the things here.</p>
+<p id="p-156">Like another thing at the top, he says that incremental prompts, when they're not delusional, we get incremental work.</p>
+<p id="p-157">But when we have something that's delusional, it forces profiling, algorithmic redesign, deleting whole layers.</p>
+<p id="p-158">It's kind of like the idea where sometimes it can actually be easier to 10x your income versus 2x because it forces you to just think about things differently.</p>
+<p id="p-159">I mean, that's basically what this skill is doing for your agent.</p>
+<p id="p-160">And then the steps for the process here, we're going to start by establishing the tame ceiling.</p>
+<p id="p-161">What is the initial request that we're taking to the extreme?</p>
+<p id="p-162">And then the order of magnitude lever, how are we taking it to the extreme?</p>
+<p id="p-163">And then last but not least, we have the hard invariant and proof bar.</p>
+<p id="p-164">This is all about making the process reliable.</p>
+<p id="p-165">The hard invariant is what must remain strictly true so the aggressive push cannot cheat by cutting corners, dropping edge cases, breaking callers, things like that.</p>
+<p id="p-166">And then the proof bar, this is the score that I've been harping on constantly.</p>
+<p id="p-167">What objective measurement, test suite, disk stack, counterexample, whatever, proves success.</p>
+<p id="p-168">If we have...</p>
+<h2>Part-15</h2>
+<p id="p-169">Remember, peruse success.</p>
+<p id="p-170">If we have a fuzzy score, this is not going to work.</p>
+<p id="p-171">And so the agent will literally push back on you when you use this skill if you don't have a good score in place.</p>
+<p id="p-172">You figure that out, and then you execute on the delusional prompt.</p>
+<p id="p-173">And of course, I'm not just showing you this skill.</p>
+<p id="p-174">I tested it myself.</p>
+<p id="p-175">I used it to solve a problem, a real one in one of my code bases that is perfect for a delusional prompt.</p>
+<p id="p-176">Essentially, I have my open source project Archon that has a user interface, and there's a part of it that has a really slow cold load.</p>
+<p id="p-177">It took like 30 seconds to render this part of the user interface.</p>
+<p id="p-178">And so my delusional prompt was to make it 25 times faster.</p>
+<p id="p-179">I want to make the cold load 25 times faster.</p>
+<p id="p-180">And so my prompt was pretty long at first.</p>
+<p id="p-181">I just had to give it context around the problem and have it understand the code base.</p>
+<p id="p-182">And then after it built its own understanding, then my prompt was very simple.</p>
+<p id="p-183">I literally just did slash be delusional, make the cold load of the console project map 25 times faster.</p>
+<p id="p-184">And the beautiful part about this is the scorer is</p>
+<h2>Part-16</h2>
+<p id="p-185">And the best part about this is the scorer is pretty much perfect.</p>
+<p id="p-186">It can use some kind of browser automation tool to visit the website and actually time the code load.</p>
+<p id="p-187">So it knows exactly how close it's getting to the goal as it's iterating on the code base.</p>
+<p id="p-188">That's why this problem is so perfect here.</p>
+<p id="p-189">And I ran this overnight, so I'm not sure how long it took, but it went for a while.</p>
+<p id="p-190">Like, this is a super, super long conversation.</p>
+<p id="p-191">And so I'll just skip at the end.</p>
+<p id="p-192">I'll scroll up a little bit.</p>
+<p id="p-193">And it looks like it got to 9.4 times faster, which is pretty good.</p>
+<p id="p-194">It didn't quite reach its goal, but it's not always the point of a delusional prompt to reach your goal, it's just to give it something extreme so that it really rethinks its approach, and that's what it did here.</p>
+<p id="p-195">And so it said getting under 0.22 seconds, which is, this is the load that it got to, and that's really solid, it would require actually removing features from the code base and fundamentally changing how it works.</p>
+<p id="p-196">And so it basically said it would be unrealistic to get anything faster, but yeah, I'm happy with this result for sure.</p>
+<p id="p-197">So I would encourage you to try the be delusional.</p>
+<h2>Part-17</h2>
+<p id="p-198">I would encourage you to try the Be Delusional skill now on some kind of problem that's very measurable.</p>
+<p id="p-199">The point is to aim high.</p>
+<p id="p-200">Whenever there is a really accurate way to score things, and especially if there is a way to limit the blast radius.</p>
+<p id="p-201">And if you really want to take this far, I would encourage you to check out and set up my AI software factory as well.</p>
+<p id="p-202">And so, that's everything I got for today.</p>
+<p id="p-203">I hope that you found this really useful.</p>
+<p id="p-204">Just understanding the sort of viral thing right now and what it actually applies to versus when it's fluff, because we really can't just take it as a blanket statement.</p>
+<p id="p-205">If you appreciate this video, you're looking forward to more things on Agentic engineering and the AI software factory, I would really appreciate a like and a subscribe.</p>
+<p id="p-206">And with that, I will see you in the next video.</p></div>
+    <div class="footer">
+        <span id="title"></span>
+        <span id="scrollPercentage">0%</span>
+    </div>
+    <div class="fixed-buttons">
+        <button id="mark-button">Mark/Unmark</button>
+        <button id="ask-ai-button">Ask AI</button>
+        <div class="uk-inline">
+            <button id="kebab-button" class="kebab-button">⋮</button>
+            <div class="uk-dropdown" uk-dropdown="mode: click; pos: top-right">
+                <ul class="uk-nav uk-dropdown-nav">
+                    <li><a href="#" id="export-menu-item">Export marked text</a></li>
+                    <li><a href="#" id="settings-menu-item">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Ask AI</h3>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="prompt-select">Prompt</label>
+                <select id="prompt-select" class="uk-select"></select>
+            </div>
+            <div class="uk-margin">
+                <label class="uk-form-label" for="selection-preview">Selected text</label>
+                <textarea id="selection-preview" class="uk-textarea" rows="5" readonly></textarea>
+            </div>
+            <div class="uk-flex uk-flex-between">
+                <button id="ask-send-button" class="uk-button uk-button-primary" type="button">Send</button>
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-result-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">AI Answer</h3>
+            <div id="ask-loading" class="uk-flex uk-flex-middle uk-margin-bottom" hidden>
+                <span uk-spinner="ratio: 1"></span>
+                <span class="uk-margin-small-left">Waiting for response...</span>
+            </div>
+            <div id="ask-error-text" class="uk-alert-danger" hidden></div>
+            <pre id="ask-result-text" class="uk-background-muted uk-padding-small"></pre>
+            <div class="uk-flex uk-flex-between">
+                <div>
+                    <button id="ask-copy-button" class="uk-button uk-button-default" type="button">Copy</button>
+                    <button id="ask-retry-button" class="uk-button uk-button-secondary" type="button">Retry</button>
+                </div>
+                <button class="uk-button uk-button-primary uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ask-missing-key-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <h3 class="uk-modal-title">API Key Required</h3>
+            <p>Set your OpenAI API key in Settings before using Ask AI.</p>
+            <div class="uk-flex uk-flex-right">
+                <button class="uk-button uk-button-default uk-modal-close" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="uk-modal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h3 class="uk-modal-title">Settings</h3>
+            <form id="settings-form">
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">AWS S3</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="access-key">Access Key</label>
+                        <input class="uk-input" type="password" id="access-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="secret-key">Secret Access Key</label>
+                        <input class="uk-input" type="password" id="secret-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="bucket-name">Bucket Name</label>
+                        <input class="uk-input" type="text" id="bucket-name">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="region">Region</label>
+                        <input class="uk-input" type="text" id="region" value="ap-northeast-1">
+                    </div>
+                </fieldset>
+                <fieldset class="uk-fieldset">
+                    <legend class="uk-legend">OpenAI</legend>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-api-key">API Key</label>
+                        <input class="uk-input" type="password" id="openai-api-key">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-model">Model</label>
+                        <input class="uk-input" type="text" id="openai-model" value="gpt-4.1-nano">
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="openai-base-url">Base URL</label>
+                        <input class="uk-input" type="text" id="openai-base-url" value="https://api.openai.com/v1/">
+                    </div>
+                </fieldset>
+                <div class="uk-flex uk-flex-between">
+                    <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="tm-prompts">[{"name": "Summarize", "template": "Summarize the following text:\n\n{input_text}"}]</script>
+    <script src="highlight.js"></script>
+    <script src="llm.js"></script>
+</body>
+</html>
